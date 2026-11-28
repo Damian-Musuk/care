@@ -1,9 +1,9 @@
 import { ChevronLeft, ChevronRight, PenLine } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ACTIVITIES } from './activities'
+import { ACTIVITIES, dayActivities } from './activities'
 import { Calendar } from './Calendar'
 import { BRANCH, REPO_NAME, REPO_OWNER, STEP_GOAL, activityFileName } from './config'
-import { addMonths, dateKey, longDate, monthTitle, parseKey, todayKey } from './dates'
+import { addMonths, dateKey, longDate, monthCells, monthTitle, parseKey, todayKey } from './dates'
 import { DayView } from './DayView'
 import { EditorSetup } from './EditorSetup'
 import { EntryForm, type EntryDraft } from './EntryForm'
@@ -333,9 +333,20 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [incomingRings, token])
 
-  const go = (delta: number) => setView((v) => addMonths(v.year, v.month, delta))
+  const [slide, setSlide] = useState(0)
+  const go = (delta: number) => { setSlide(delta); setView((v) => addMonths(v.year, v.month, delta)) }
   const t = parseKey(today)
   const onThisMonth = view.year === t.year && view.month === t.month
+
+  // How many days this month each activity shows on the calendar.
+  const monthCounts = useMemo(() => {
+    const counts: Record<string, number> = {}
+    for (const day of monthCells(view.year, view.month)) {
+      if (day === null) continue
+      for (const id of dayActivities(entriesFor(dateKey(view.year, view.month, day)))) counts[id] = (counts[id] ?? 0) + 1
+    }
+    return counts
+  }, [view, entriesFor])
 
   return (
     <div className="app">
@@ -357,7 +368,7 @@ export default function App() {
           <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous month"><ChevronLeft size={22} /></button>
           <h2 className="month-title">{monthTitle(view.year, view.month)}</h2>
           <button className="icon-btn" onClick={() => go(1)} aria-label="Next month"><ChevronRight size={22} /></button>
-          <button className="btn btn-small" onClick={() => setView({ year: t.year, month: t.month })} disabled={onThisMonth}>Today</button>
+          <button className="btn btn-small" onClick={() => { setSlide(0); setView({ year: t.year, month: t.month }) }} disabled={onThisMonth}>Today</button>
         </div>
 
         {loadError && <p className="error banner">{loadError}</p>}
@@ -379,11 +390,17 @@ export default function App() {
             entriesFor={entriesFor}
             hasNote={hasNote}
             onPick={setSelected}
+            onSwipe={go}
+            slide={slide}
           />
         </div>
 
         <ul className="legend" aria-label="What the emojis mean">
-          {ACTIVITIES.map((a) => <li key={a.id}><span aria-hidden>{a.emoji}</span> {a.label}</li>)}
+          {ACTIVITIES.map((a) => (
+            <li key={a.id} className={monthCounts[a.id] ? '' : 'is-zero'}>
+              <span aria-hidden>{a.emoji}</span> {a.label} <b>({monthCounts[a.id] ?? 0})</b>
+            </li>
+          ))}
         </ul>
 
         {editing && (

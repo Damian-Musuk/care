@@ -1,3 +1,5 @@
+import type { Entry } from './types'
+
 /** The things that can appear as an emoji on a day. Add a line here to add a new kind. */
 export interface Activity {
   id: string
@@ -14,6 +16,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'sourdough', emoji: '🍞', label: 'Sourdough' },
   { id: 'photos', emoji: '📷', label: 'Photos' },
   { id: 'game', emoji: '🎮', label: 'Video game' },
+  { id: 'keto', emoji: '🥑', label: 'Keto' },
   { id: 'alcohol', emoji: '🍷', label: 'Alcohol' },
   { id: 'other', emoji: '✨', label: 'Something else' },
 ]
@@ -22,4 +25,11 @@ const byId = new Map(ACTIVITIES.map((a) => [a.id, a]))
 
 export function activity(id: string): Activity {
   return byId.get(id) ?? { id, emoji: '•', label: id }
+}
+
+/** The kinds of activity that show an emoji on a day, once each, in the order they happened. */
+export function dayActivities(entries: Entry[]): string[] {
+  const seen = new Set<string>()
+  for (const e of entries) if (!e.noEmoji) seen.add(e.activity)
+  return [...seen]
 }
