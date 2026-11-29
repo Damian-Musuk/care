@@ -8,7 +8,11 @@ export type HealthActivity = (typeof HEALTH_ACTIVITIES)[number]
 export const RING_GOALS = { move: 2120, moveUnit: 'kJ', exercise: 30, stand: 12 }
 
 /** Stand days from before the Shortcut sent hourly data count as a full 12 hours. */
-const ASSUMED_STAND_HOURS = 12
+export const ASSUMED_STAND_HOURS = 12
+
+/** Before this day, a day with Move or Exercise but no stand figure counts as 12 stand hours
+ *  (older watches didn't record stand minutes). */
+export const STAND_ASSUMED_BEFORE = '2022-01-01'
 
 /**
  * Turns one monthly file into { "YYYY-MM-DD": value }.

@@ -15,7 +15,7 @@ import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
 import { SourdoughGuide } from './SourdoughGuide'
 import { ringsClosed, ringsFromUrl } from './ringsData'
-import { DAILY_FILES_FROM, HEALTH_ACTIVITIES, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
+import { ASSUMED_STAND_HOURS, DAILY_FILES_FROM, HEALTH_ACTIVITIES, STAND_ASSUMED_BEFORE, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
 import type { Entry, Journal, Photo, Rings, WordleData, WordleDay } from './types'
 
 const EMPTY_JOURNAL: Journal = { version: 1, days: {} }
@@ -256,7 +256,8 @@ export default function App() {
     const w = wordleByDate.get(key)
     // Rings saved from the Shortcut link win; otherwise build them from the monthly files.
     const get = (a: HealthActivity) => daily[key]?.[a] ?? health[a]?.[key]
-    const move = get('move'), exercise = get('exercise'), stand = get('stand')
+    const move = get('move'), exercise = get('exercise')
+    const stand = get('stand') ?? (key < STAND_ASSUMED_BEFORE && (move !== undefined || exercise !== undefined) ? ASSUMED_STAND_HOURS : undefined)
     const fromFiles: Rings | undefined = move !== undefined || exercise !== undefined || stand !== undefined
       ? { move: move ?? 0, moveGoal: RING_GOALS.move, moveUnit: RING_GOALS.moveUnit, exercise: exercise ?? 0, exerciseGoal: RING_GOALS.exercise, stand: stand ?? 0, standGoal: RING_GOALS.stand }
       : undefined
