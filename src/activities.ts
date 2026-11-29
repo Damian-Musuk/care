@@ -8,7 +8,7 @@ export interface Activity {
   /** Optional web page the legend label links to (opens in a new tab). */
   link?: string
   /** Optional popup the legend label opens instead of a link. */
-  popup?: 'keto' | 'sourdough'
+  popup?: 'keto' | 'sourdough' | 'drinks'
 }
 
 export const ACTIVITIES: Activity[] = [
@@ -21,7 +21,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'photos', emoji: '📷', label: 'Photos' },
   { id: 'game', emoji: '🎮', label: 'Video game', link: 'https://games.damian-mus.uk/' },
   { id: 'keto', emoji: '🥑', label: 'Keto', popup: 'keto' },
-  { id: 'alcohol', emoji: '🍷', label: 'Alcohol' },
+  { id: 'alcohol', emoji: '🍷', label: 'Alcohol', popup: 'drinks' },
   { id: 'other', emoji: '✨', label: 'Something else' },
 ]
 

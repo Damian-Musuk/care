@@ -5,6 +5,7 @@ import { Calendar } from './Calendar'
 import { BRANCH, REPO_NAME, REPO_OWNER, STEP_GOAL, activityFileName } from './config'
 import { addMonths, dateKey, longDate, monthCells, monthTitle, parseKey, todayKey } from './dates'
 import { DayView } from './DayView'
+import { DrinksGuide } from './DrinksGuide'
 import { EditorSetup } from './EditorSetup'
 import { EntryForm, type EntryDraft } from './EntryForm'
 import { explain, getToken, loadLatest, save, setToken as storeToken, type Change } from './github'
@@ -40,7 +41,7 @@ export default function App() {
   const [incomingRings, setIncomingRings] = useState(() => ringsFromUrl(location.search))
   const [journal, setJournal] = useState<Journal>(EMPTY_JOURNAL)
   const [wordle, setWordle] = useState<WordleData>(EMPTY_WORDLE)
-  const [popup, setPopup] = useState<'keto' | 'sourdough' | null>(null)
+  const [popup, setPopup] = useState<'keto' | 'sourdough' | 'drinks' | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [health, setHealth] = useState<Partial<Record<HealthActivity, Record<string, number>>>>({})
   // Totals from the daily files, kept apart so a monthly file loading later can't overwrite them.
@@ -411,6 +412,7 @@ export default function App() {
         </ul>
         {popup === 'keto' && <KetoGrid onClose={() => setPopup(null)} />}
         {popup === 'sourdough' && <SourdoughGuide onClose={() => setPopup(null)} />}
+        {popup === 'drinks' && <DrinksGuide onClose={() => setPopup(null)} />}
 
         {editing && (
           <button className="btn btn-primary fab" onClick={() => { setSelected(today); setEditingEntry({ id: newId(), activity: '' }) }}>
