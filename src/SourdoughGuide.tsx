@@ -1,0 +1,127 @@
+import { X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+interface Step {
+  emoji: string
+  title: string
+  /** Minutes after the start time. */
+  at: number
+  /** How long the step takes, for the label. */
+  takes: string
+  text: string
+  tip?: string
+  /** Hands-on step (true) or waiting (false). */
+  active: boolean
+}
+
+const H = 60
+const STEPS: Step[] = [
+  { emoji: '🫙', title: 'Feed the starter', at: 0, takes: '4–6 hrs to peak', active: true,
+    text: 'Mix 25 g starter with 50 g flour and 50 g water. Leave it somewhere warm until it has doubled and is domed and bubbly.',
+    tip: 'Ready when a spoonful floats in water.' },
+  { emoji: '🥣', title: 'Mix flour and water', at: 5 * H, takes: 'rest 1 hr', active: true,
+    text: 'Stir 500 g bread flour and 350 g warm water until there are no dry bits. Cover and rest. This is the autolyse, and it makes the dough stretchy.' },
+  { emoji: '🧂', title: 'Add starter and salt', at: 6 * H, takes: '5 min', active: true,
+    text: 'Add 100 g of the bubbly starter, 10 g salt and the last 25 g water. Squeeze it through with a wet hand until it all comes together.' },
+  { emoji: '🙌', title: 'Stretch and folds', at: 6.5 * H, takes: '4 sets, 30 min apart', active: true,
+    text: 'With a wet hand, lift one side of the dough up and fold it over. Turn the bowl and repeat 4 times. Do a set every 30 minutes, 4 sets in all.',
+    tip: 'The dough gets smoother and stronger with every set.' },
+  { emoji: '⏳', title: 'Bulk rise', at: 8 * H, takes: '3–4 hrs more', active: false,
+    text: 'Cover and leave it. It is done when it has grown about 50%, has bubbles on the top and sides, and jiggles when you shake the bowl.',
+    tip: 'Warm kitchen (26 °C) = faster. Cool kitchen = slower. Watch the dough, not the clock.' },
+  { emoji: '⚪', title: 'Pre-shape', at: 11.5 * H, takes: 'rest 20–30 min', active: true,
+    text: 'Tip the dough onto an unfloured bench and tuck it into a loose ball with a scraper. Leave it uncovered to relax.' },
+  { emoji: '🧺', title: 'Final shape', at: 12 * H, takes: '5 min', active: true,
+    text: 'Flour the top, flip it, fold it into a tight ball or log and drop it seam-side up into a floured banneton or a bowl lined with a floured tea towel.',
+    tip: 'Rice flour stops it sticking.' },
+  { emoji: '🧊', title: 'Overnight in the fridge', at: 12.25 * H, takes: '12–16 hrs', active: false,
+    text: 'Cover with a bag or shower cap and put it in the fridge. The cold slow rise builds flavour and makes it easy to score.' },
+  { emoji: '🔥', title: 'Heat the oven', at: 25 * H, takes: '45–60 min', active: false,
+    text: 'Put the Dutch oven (with its lid) in the oven and heat to 250 °C.' },
+  { emoji: '🔪', title: 'Score', at: 26 * H, takes: '1 min', active: true,
+    text: 'Straight from the fridge, turn the dough onto baking paper. Make one confident slash about 1 cm deep with a razor or very sharp knife.' },
+  { emoji: '🍲', title: 'Bake, lid on', at: 26 * H, takes: '20 min', active: false,
+    text: 'Lower it in on the paper, put the lid on and bake 20 minutes at 250 °C. The trapped steam lets it rise and open up.' },
+  { emoji: '🍞', title: 'Bake, lid off', at: 26 * H + 20, takes: '20–25 min', active: false,
+    text: 'Take the lid off, drop to 230 °C and bake until deep golden brown. It should sound hollow when you knock the bottom.',
+    tip: 'Darker crust = more flavour. Inside should reach 96 °C.' },
+  { emoji: '🌬️', title: 'Cool', at: 26 * H + 45, takes: 'at least 1 hr', active: false,
+    text: 'Cool on a rack. It is still cooking inside, so cutting it early makes it gummy. Hard, but worth the wait!' },
+]
+
+const INGREDIENTS: [string, string, string][] = [
+  ['🌾', '500 g', 'Bread flour'],
+  ['💧', '375 g', 'Warm water'],
+  ['🫙', '100 g', 'Active starter'],
+  ['🧂', '10 g', 'Salt'],
+]
+
+function timeLabel(start: Date, minutes: number) {
+  const d = new Date(start.getTime() + minutes * 60_000)
+  const day = Math.floor((d.getTime() - new Date(start).setHours(0, 0, 0, 0)) / 86_400_000) + 1
+  return { day, time: d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }
+}
+
+export function SourdoughGuide({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [startTime, setStartTime] = useState('08:00')
+
+  useEffect(() => {
+    const dialog = ref.current!
+    if (!dialog.open) dialog.showModal()
+    dialog.querySelector<HTMLElement>('.keto-close')?.focus() // not the time box, so phones don't pop a picker
+    return () => dialog.close()
+  }, [])
+
+  const [hh, mm] = startTime.split(':').map(Number)
+  const start = new Date()
+  start.setHours(hh || 0, mm || 0, 0, 0)
+
+  return (
+    <dialog ref={ref} className="fullpop sd" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="How to make sourdough">
+      <header className="keto-head sd-head">
+        <h2><span aria-hidden>🍞</span> Sourdough</h2>
+        <label className="sd-start">
+          Start
+          <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+        </label>
+        <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
+      </header>
+
+      <div className="sd-body">
+        <section className="sd-top">
+          <ul className="sd-ingredients" aria-label="Ingredients">
+            {INGREDIENTS.map(([e, amt, name]) => (
+              <li key={name}><span className="sd-ing-emoji" aria-hidden>{e}</span><span><b>{amt}</b> {name}</span></li>
+            ))}
+          </ul>
+          <p className="sd-summary">
+            About 26 hours start to finish, but only about 30 minutes of it is hands-on.
+            <span className="sd-key"><i className="is-active" /> Hands-on <i /> Waiting</span>
+          </p>
+        </section>
+
+        <ol className="sd-steps">
+          {STEPS.map((s, i) => {
+            const t = timeLabel(start, s.at)
+            const prev = i > 0 ? timeLabel(start, STEPS[i - 1].at) : null
+            return (
+              <li key={s.title} className={s.active ? 'is-active' : ''}>
+                {(!prev || prev.day !== t.day) && <div className="sd-day">Day {t.day}</div>}
+                <div className="sd-step">
+                  <div className="sd-pic" aria-hidden>{s.emoji}</div>
+                  <div className="sd-text">
+                    <div className="sd-when"><b>{t.time}</b> · {s.takes}</div>
+                    <h3>{i + 1}. {s.title}</h3>
+                    <p>{s.text}</p>
+                    {s.tip && <p className="sd-tip">💡 {s.tip}</p>}
+                  </div>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </dialog>
+  )
+}

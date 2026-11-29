@@ -343,13 +343,13 @@ textarea { resize: vertical; }
 .legend a, .legend-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .legend-link { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
 
-.keto {
+.keto, .fullpop {
   border: 0; padding: 0; margin: 0; background: var(--bg); color: var(--text);
   width: 100vw; height: 100dvh; max-width: none; max-height: none;
   display: flex; flex-direction: column; overflow: hidden;
 }
-.keto:not([open]) { display: none; }
-.keto::backdrop { background: var(--bg); }
+.keto:not([open]), .fullpop:not([open]) { display: none; }
+.keto::backdrop, .fullpop::backdrop { background: var(--bg); }
 .keto-head {
   flex: none; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
@@ -380,3 +380,53 @@ textarea { resize: vertical; }
 .k-yes { background: #2f9e55; }
 .k-some { background: #e58a1f; }
 .k-no { background: #d0443a; }
+
+/* ---------- Sourdough guide ---------- */
+
+.sd-head { flex-wrap: nowrap; }
+.sd-head h2 { white-space: nowrap; }
+.sd-ingredients b { white-space: nowrap; }
+.sd-start { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.sd-start input { width: auto; padding: 5px 8px; font-size: 16px; }
+.sd-body {
+  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.sd-body > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+.sd-top { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.sd-ingredients { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.sd-ingredients li { display: flex; align-items: center; gap: 8px; background: var(--card-2); border-radius: 10px; padding: 6px 10px; }
+.sd-ing-emoji { font-family: var(--emoji); font-size: 1.6rem; }
+.sd-summary { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.sd-key { display: inline-flex; align-items: center; gap: 5px; }
+.sd-key i { width: 12px; height: 12px; border-radius: 999px; background: var(--card-2); border: 2px solid var(--line); margin-left: 6px; }
+.sd-key i.is-active { background: #e9a23b; border-color: #e9a23b; }
+
+.sd-steps { list-style: none; padding: 0; margin-top: 6px; position: relative; }
+.sd-day {
+  margin: 18px 0 8px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green);
+}
+.sd-step { display: grid; grid-template-columns: 76px 1fr; gap: 14px; position: relative; padding-bottom: 18px; }
+.sd-step::before { /* the line joining the pictures */
+  content: ''; position: absolute; left: 37px; top: 76px; bottom: 0; width: 2px; background: var(--line);
+}
+.sd-steps li:last-child .sd-step::before { display: none; }
+.sd-pic {
+  width: 76px; height: 76px; border-radius: 999px; display: grid; place-items: center;
+  font-family: var(--emoji); font-size: 2.5rem; background: var(--card-2); border: 3px solid var(--line);
+}
+.is-active .sd-pic { background: #fbe7c4; border-color: #e9a23b; }
+.sd-text h3 { margin: 2px 0 4px; font-size: 1.08rem; }
+.sd-text p { margin: 0 0 6px; line-height: 1.45; }
+.sd-when { font-size: 0.85rem; color: var(--muted); }
+.sd-when b { color: var(--text); font-size: 0.95rem; }
+.sd-tip { background: var(--green-soft); border-radius: 10px; padding: 6px 10px; font-size: 0.9rem; display: inline-block; }
+
+@media (prefers-color-scheme: dark) {
+  .is-active .sd-pic { background: #4a3a1c; }
+}
+@media (max-width: 480px) {
+  .sd-step { grid-template-columns: 56px 1fr; gap: 10px; }
+  .sd-pic { width: 56px; height: 56px; font-size: 1.8rem; }
+  .sd-step::before { left: 27px; top: 56px; }
+}

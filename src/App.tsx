@@ -11,6 +11,7 @@ import { explain, getToken, loadLatest, save, setToken as storeToken, type Chang
 import { newId } from './images'
 import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
+import { SourdoughGuide } from './SourdoughGuide'
 import { ringsClosed, ringsFromUrl } from './ringsData'
 import { DAILY_FILES_FROM, HEALTH_ACTIVITIES, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
 import type { Entry, Journal, Photo, Rings, WordleData, WordleDay } from './types'
@@ -39,7 +40,7 @@ export default function App() {
   const [incomingRings, setIncomingRings] = useState(() => ringsFromUrl(location.search))
   const [journal, setJournal] = useState<Journal>(EMPTY_JOURNAL)
   const [wordle, setWordle] = useState<WordleData>(EMPTY_WORDLE)
-  const [popup, setPopup] = useState<'keto' | null>(null)
+  const [popup, setPopup] = useState<'keto' | 'sourdough' | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [health, setHealth] = useState<Partial<Record<HealthActivity, Record<string, number>>>>({})
   // Totals from the daily files, kept apart so a monthly file loading later can't overwrite them.
@@ -409,6 +410,7 @@ export default function App() {
           ))}
         </ul>
         {popup === 'keto' && <KetoGrid onClose={() => setPopup(null)} />}
+        {popup === 'sourdough' && <SourdoughGuide onClose={() => setPopup(null)} />}
 
         {editing && (
           <button className="btn btn-primary fab" onClick={() => { setSelected(today); setEditingEntry({ id: newId(), activity: '' }) }}>
