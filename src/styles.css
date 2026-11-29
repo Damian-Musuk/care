@@ -523,3 +523,11 @@ textarea { resize: vertical; }
   .period-cell { min-height: calc((100dvh - 150px - env(safe-area-inset-bottom)) / 2); padding: 6px 8px; gap: 4px; }
   .period-emojis { font-size: clamp(0.9rem, 1.8vw, 1.2rem); }
 }
+
+/* Rings sweep round from empty when a day opens. */
+.ring-fill { animation: ring-sweep 0.9s cubic-bezier(0.33, 0, 0.2, 1) both; }
+@keyframes ring-sweep {
+  from { stroke-dasharray: 0 var(--c); }
+  to { stroke-dasharray: var(--dash) var(--c); }
+}
+@media (prefers-reduced-motion: reduce) { .ring-fill { animation: none; } }
