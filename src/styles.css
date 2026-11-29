@@ -11,6 +11,7 @@
   --green-line: #9cc5a1;
   --today: #e9a23b;
   --danger: #b3412e;
+  --link: #1a63d6;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(34, 48, 42, 0.06), 0 6px 20px rgba(34, 48, 42, 0.06);
   --sans: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -35,6 +36,7 @@
     --green: #8fd0a4;
     --green-soft: #24402f;
     --green-line: #3f6b51;
+    --link: #6ab0ff;
     --shadow: none;
   }
 }
@@ -150,6 +152,7 @@ button.cal-cell:hover { background: var(--green-soft); }
 .legend { list-style: none; padding: 0; margin: 14px 2px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 0.9rem; }
 .legend span { font-family: var(--emoji); }
 .legend b { font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
+.legend a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .legend .is-zero b { color: var(--muted); font-weight: 400; }
 
 /* ---------- Modals ---------- */

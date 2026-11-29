@@ -398,7 +398,9 @@ export default function App() {
         <ul className="legend" aria-label="What the emojis mean">
           {ACTIVITIES.map((a) => (
             <li key={a.id} className={monthCounts[a.id] ? '' : 'is-zero'}>
-              <span aria-hidden>{a.emoji}</span> {a.label} <b>({monthCounts[a.id] ?? 0})</b>
+              <span aria-hidden>{a.emoji}</span>{' '}
+              {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a> : a.label}{' '}
+              <b>({monthCounts[a.id] ?? 0})</b>
             </li>
           ))}
         </ul>

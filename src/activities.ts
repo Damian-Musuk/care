@@ -5,6 +5,8 @@ export interface Activity {
   id: string
   emoji: string
   label: string
+  /** Optional web page the legend label links to (opens in a new tab). */
+  link?: string
 }
 
 export const ACTIVITIES: Activity[] = [
@@ -15,7 +17,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'music', emoji: '🎸', label: 'Music' },
   { id: 'sourdough', emoji: '🍞', label: 'Sourdough' },
   { id: 'photos', emoji: '📷', label: 'Photos' },
-  { id: 'game', emoji: '🎮', label: 'Video game' },
+  { id: 'game', emoji: '🎮', label: 'Video game', link: 'https://games.damian-mus.uk/' },
   { id: 'keto', emoji: '🥑', label: 'Keto' },
   { id: 'alcohol', emoji: '🍷', label: 'Alcohol' },
   { id: 'other', emoji: '✨', label: 'Something else' },
