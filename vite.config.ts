@@ -20,6 +20,16 @@ function dayKey(text: string | undefined): string | null {
   return month ? `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}` : null
 }
 
+/** Same as readHealthList in src/healthData.ts: JSON, or the Shortcut's near-JSON read row by row. */
+function readHealthList(text: string): unknown[] {
+  try {
+    const list = JSON.parse(text)
+    if (Array.isArray(list)) return list
+  } catch { /* fall through */ }
+  return [...text.matchAll(/"date"\s*:\s*"([^"]+)"\s*[,:]\s*"([^"]+)"\s*:\s*"?([-\d.,]+)/g)]
+    .map((m) => ({ date: m[1], [m[2]]: m[3] }))
+}
+
 function healthByYear(): Plugin {
   return {
     name: 'health-by-year',
@@ -35,7 +45,7 @@ function healthByYear(): Plugin {
         try {
           if (monthly) {
             const months = year(monthly[3]).months
-            ;(months[monthly[2]] ??= {})[monthly[1]] = JSON.parse(readFileSync(resolve(dir, name), 'utf8'))
+            ;(months[monthly[2]] ??= {})[monthly[1]] = readHealthList(readFileSync(resolve(dir, name), 'utf8'))
           } else if (dayFile) {
             year(dayFile[2]).daily[dayFile[1]] = readFileSync(resolve(dir, name), 'utf8')
           } else if (monthFile) {

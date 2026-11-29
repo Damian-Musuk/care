@@ -15,7 +15,7 @@ import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
 import { SourdoughGuide } from './SourdoughGuide'
 import { ringsClosed, ringsFromUrl } from './ringsData'
-import { ASSUMED_STAND_HOURS, DAILY_FILES_FROM, HEALTH_ACTIVITIES, STAND_ASSUMED_BEFORE, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
+import { ASSUMED_STAND_HOURS, DAILY_FILES_FROM, HEALTH_ACTIVITIES, readHealthList, STAND_ASSUMED_BEFORE, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
 import type { Entry, Journal, Photo, Rings, WordleData, WordleDay } from './types'
 
 const EMPTY_JOURNAL: Journal = { version: 1, days: {} }
@@ -141,9 +141,9 @@ export default function App() {
           ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/${name}`
           : `/data/${name}`
         fetch(url, { cache: 'no-cache' })
-          .then((r) => (r.ok ? r.json() : []))
-          .then((list) => {
-            const found = parseHealthFile(activity, list)
+          .then((r) => (r.ok ? r.text() : '[]'))
+          .then((text) => {
+            const found = parseHealthFile(activity, readHealthList(text))
             if (Object.keys(found).length) setHealth((h) => ({ ...h, [activity]: { ...h[activity], ...found } }))
           })
           .catch(() => healthFiles.current.delete(key))

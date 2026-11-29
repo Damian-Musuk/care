@@ -20,6 +20,19 @@ export const STAND_ASSUMED_BEFORE = '2022-01-01'
  * hour (some day has more than one entry), each hour with at least a minute counts as a stand hour,
  * like the watch; a file grouped by day only says a day had standing, so it counts as 12 hours.
  */
+/** A monthly health file's text as a list of rows. Real JSON, or the Shortcut's near-JSON with a colon
+ *  instead of a comma after the date ({"date" : "…" : "move" : "123"}), read row by row. */
+export function readHealthList(text: string): unknown[] {
+  try {
+    const list = JSON.parse(text)
+    if (Array.isArray(list)) return list
+  } catch { /* fall through to reading rows */ }
+  const rows: Record<string, string>[] = []
+  const row = /"date"\s*:\s*"([^"]+)"\s*[,:]\s*"([^"]+)"\s*:\s*"?([-\d.,]+)/g
+  for (const m of text.matchAll(row)) rows.push({ date: m[1], [m[2]]: m[3] })
+  return rows
+}
+
 export function parseHealthFile(activity: HealthActivity, list: unknown): Record<string, number> {
   const perDay = new Map<string, number[]>()
   for (const d of Array.isArray(list) ? list : []) {
