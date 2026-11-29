@@ -2,8 +2,9 @@ import { ChevronLeft, ChevronRight, PenLine } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ACTIVITIES, dayActivities } from './activities'
 import { Calendar } from './Calendar'
+import { PeriodGrid, type PeriodCell } from './PeriodGrid'
 import { BRANCH, REPO_NAME, REPO_OWNER, STEP_GOAL, activityFileName } from './config'
-import { addMonths, dateKey, longDate, monthCells, monthTitle, parseKey, todayKey } from './dates'
+import { addMonths, dateKey, longDate, monthTitle, parseKey, todayKey } from './dates'
 import { DayView } from './DayView'
 import { DrinksGuide } from './DrinksGuide'
 import { EditorSetup } from './EditorSetup'
@@ -32,7 +33,18 @@ function readUrl() {
     year: m ? +m[1] : fromDay?.year ?? today.year,
     month: m ? +m[2] - 1 : fromDay?.month ?? today.month,
     day: fromDay ? d! : null,
+    mode: (['year', 'decade'].includes(p.get('v') ?? '') ? p.get('v') : 'month') as Mode,
   }
+}
+
+type Mode = 'month' | 'year' | 'decade'
+const MODES: [Mode, string][] = [['month', 'Month'], ['year', 'Year'], ['decade', 'Decade']]
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** The first year with health data; the Year and Decade views don't ask for files before it. */
+const HEALTH_FROM_YEAR = 2017
+
+function daysInMonth(year: number, month: number) {
+  return new Date(year, month + 1, 0).getDate()
 }
 
 /** Ratings hidden from visitors (Australian MA15+, R18+, X18+, Refused Classification). */
@@ -44,6 +56,7 @@ export default function App() {
   const [incomingRings, setIncomingRings] = useState(() => ringsFromUrl(location.search))
   const [journal, setJournal] = useState<Journal>(EMPTY_JOURNAL)
   const [wordle, setWordle] = useState<WordleData>(EMPTY_WORDLE)
+  const [mode, setMode] = useState<Mode>(initial.mode)
   const [popup, setPopup] = useState<'keto' | 'sourdough' | 'drinks' | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [health, setHealth] = useState<Partial<Record<HealthActivity, Record<string, number>>>>({})
@@ -160,13 +173,51 @@ export default function App() {
     }
   }, [view, token])
 
+  // Year and Decade views: one bundled file per year (made at build time from the monthly files).
+  // What the Month view loaded wins, as it can be newer.
+  const yearFiles = useRef(new Set<number>())
+  useEffect(() => {
+    if (mode === 'month') return
+    const first = mode === 'year' ? view.year : Math.floor(view.year / 10) * 10
+    const last = mode === 'year' ? view.year : first + 9
+    for (let y = Math.max(first, HEALTH_FROM_YEAR); y <= Math.min(last, parseKey(todayKey()).year); y++) {
+      if (yearFiles.current.has(y)) continue
+      yearFiles.current.add(y)
+      fetch(`/data/health-${y}.json`, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { months?: Record<string, Partial<Record<HealthActivity, unknown>>>; daily?: Record<string, string> } | null) => {
+          if (!data) return
+          const found: Partial<Record<HealthActivity, Record<string, number>>> = {}
+          for (const files of Object.values(data.months ?? {})) {
+            for (const activity of HEALTH_ACTIVITIES) {
+              if (files[activity] === undefined) continue
+              found[activity] = { ...found[activity], ...parseHealthFile(activity, files[activity]) }
+            }
+          }
+          setHealth((h) => {
+            const next = { ...h }
+            for (const a of HEALTH_ACTIVITIES) if (found[a]) next[a] = { ...found[a], ...h[a] }
+            return next
+          })
+          const days: Record<string, Partial<Record<HealthActivity, number>>> = {}
+          for (const [date, text] of Object.entries(data.daily ?? {})) {
+            const totals = parseDailyFile(date, text)
+            if (Object.keys(totals).length) days[date] = totals
+          }
+          setDaily((d) => ({ ...days, ...d }))
+        })
+        .catch(() => yearFiles.current.delete(y))
+    }
+  }, [mode, view.year])
+
   // Keep the address in step so a link to a month or a day can be shared.
   useEffect(() => {
     const p = new URLSearchParams()
     p.set('m', `${view.year}-${String(view.month + 1).padStart(2, '0')}`)
+    if (mode !== 'month') p.set('v', mode)
     if (selected) p.set('d', selected)
     history.replaceState(null, '', `${location.pathname}?${p}`)
-  }, [view, selected])
+  }, [view, selected, mode])
 
   useEffect(() => {
     if (!toast) return
@@ -359,19 +410,55 @@ export default function App() {
   }, [incomingRings, token])
 
   const [slide, setSlide] = useState(0)
-  const go = (delta: number) => { setSlide(delta); setView((v) => addMonths(v.year, v.month, delta)) }
+  const stride = mode === 'month' ? 1 : mode === 'year' ? 12 : 120
+  const go = (delta: number) => { setSlide(delta); setView((v) => addMonths(v.year, v.month, delta * stride)) }
   const t = parseKey(today)
-  const onThisMonth = view.year === t.year && view.month === t.month
+  const decadeStart = Math.floor(view.year / 10) * 10
+  const onThisPeriod = mode === 'month' ? view.year === t.year && view.month === t.month
+    : mode === 'year' ? view.year === t.year
+    : decadeStart === Math.floor(t.year / 10) * 10
+  const title = mode === 'month' ? monthTitle(view.year, view.month) : mode === 'year' ? String(view.year) : `${decadeStart}s`
+  const switchTo = (m: Mode, year = view.year, month = view.month) => { setSlide(0); setMode(m); setView({ year, month }) }
 
-  // How many days this month each activity shows on the calendar.
-  const monthCounts = useMemo(() => {
-    const counts: Record<string, number> = {}
-    for (const day of monthCells(view.year, view.month)) {
-      if (day === null) continue
-      for (const id of dayActivities(entriesFor(dateKey(view.year, view.month, day)))) counts[id] = (counts[id] ?? 0) + 1
+  // Days with each activity in a stretch of months, and which activities showed up in each month.
+  const monthActivities = useCallback((year: number, month: number, counts: Record<string, number>) => {
+    const seen = new Set<string>()
+    for (let day = 1; day <= daysInMonth(year, month); day++) {
+      for (const id of dayActivities(entriesFor(dateKey(year, month, day)))) {
+        counts[id] = (counts[id] ?? 0) + 1
+        seen.add(id)
+      }
     }
-    return counts
-  }, [view, entriesFor])
+    return ACTIVITIES.map((a) => a.id).filter((id) => seen.has(id))
+  }, [entriesFor])
+
+  // How many days each activity shows in the month, year or decade on screen (the legend counts),
+  // plus the squares for the Year and Decade views.
+  const { periodCounts, cells } = useMemo(() => {
+    const counts: Record<string, number> = {}
+    const cells: PeriodCell[] = []
+    if (mode === 'month') {
+      monthActivities(view.year, view.month, counts)
+    } else if (mode === 'year') {
+      for (let m = 0; m < 12; m++) {
+        cells.push({
+          key: String(m), label: MONTH_SHORT[m], activities: monthActivities(view.year, m, counts),
+          current: view.year === t.year && m === t.month, future: view.year > t.year || (view.year === t.year && m > t.month),
+        })
+      }
+    } else {
+      for (let y = decadeStart; y < decadeStart + 10; y++) {
+        const yearCounts: Record<string, number> = {}
+        for (let m = 0; m < 12; m++) monthActivities(y, m, yearCounts)
+        for (const [id, n] of Object.entries(yearCounts)) counts[id] = (counts[id] ?? 0) + n
+        cells.push({
+          key: String(y), label: String(y), activities: ACTIVITIES.map((a) => a.id).filter((id) => yearCounts[id]),
+          current: y === t.year, future: y > t.year,
+        })
+      }
+    }
+    return { periodCounts: counts, cells }
+  }, [mode, view, decadeStart, monthActivities, t.year, t.month])
 
   return (
     <div className="app">
@@ -390,10 +477,17 @@ export default function App() {
 
       <main>
         <div className="month-bar">
-          <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous month"><ChevronLeft size={22} /></button>
-          <h2 className="month-title">{monthTitle(view.year, view.month)}</h2>
-          <button className="icon-btn" onClick={() => go(1)} aria-label="Next month"><ChevronRight size={22} /></button>
-          <button className="btn btn-small" onClick={() => { setSlide(0); setView({ year: t.year, month: t.month }) }} disabled={onThisMonth}>Today</button>
+          <button className="icon-btn" onClick={() => go(-1)} aria-label={`Previous ${mode}`}><ChevronLeft size={22} /></button>
+          <h2 className="month-title">{title}</h2>
+          <button className="icon-btn" onClick={() => go(1)} aria-label={`Next ${mode}`}><ChevronRight size={22} /></button>
+          <div className="bar-end">
+            <div className="keto-sort view-switch" role="group" aria-label="View">
+              {MODES.map(([m, label]) => (
+                <button key={m} className={mode === m ? 'is-on' : ''} onClick={() => switchTo(m)} aria-pressed={mode === m}>{label}</button>
+              ))}
+            </div>
+            <button className="btn btn-small" onClick={() => { setSlide(0); setView({ year: t.year, month: t.month }) }} disabled={onThisPeriod}>Today</button>
+          </div>
         </div>
 
         {loadError && <p className="error banner">{loadError}</p>}
@@ -408,26 +502,37 @@ export default function App() {
         )}
 
         <div className={loaded ? '' : 'is-loading'}>
-          <Calendar
-            year={view.year}
-            month={view.month}
-            today={today}
-            entriesFor={entriesFor}
-            hasNote={hasNote}
-            onPick={setSelected}
-            onSwipe={go}
-            slide={slide}
-          />
+          {mode === 'month' ? (
+            <Calendar
+              year={view.year}
+              month={view.month}
+              today={today}
+              entriesFor={entriesFor}
+              hasNote={hasNote}
+              onPick={setSelected}
+              onSwipe={go}
+              slide={slide}
+            />
+          ) : (
+            <PeriodGrid
+              kind={mode}
+              cells={cells}
+              onPick={(key) => (mode === 'year' ? switchTo('month', view.year, +key) : switchTo('year', +key, 0))}
+              onSwipe={go}
+              slide={slide}
+              slideKey={title}
+            />
+          )}
         </div>
 
         <ul className="legend" aria-label="What the emojis mean">
           {ACTIVITIES.map((a) => (
-            <li key={a.id} className={monthCounts[a.id] ? '' : 'is-zero'}>
+            <li key={a.id} className={periodCounts[a.id] ? '' : 'is-zero'}>
               <span aria-hidden>{a.emoji}</span>{' '}
               {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a>
                 : a.popup ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
                 : a.label}{' '}
-              <b>({monthCounts[a.id] ?? 0})</b>
+              <b>({periodCounts[a.id] ?? 0})</b>
             </li>
           ))}
         </ul>

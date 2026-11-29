@@ -1,7 +1,7 @@
-import { useRef } from 'react'
 import { activity, dayActivities } from './activities'
 import { dateKey, monthCells } from './dates'
 import type { Entry } from './types'
+import { useSwipe } from './useSwipe'
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const MAX_EMOJI = 6
@@ -9,9 +9,6 @@ const MAX_EMOJI = 6
 function dayEmojis(entries: Entry[]): string[] {
   return dayActivities(entries).map((id) => activity(id).emoji)
 }
-
-/** A sideways swipe at least this far (px), and mostly sideways, changes the month. */
-const SWIPE_MIN = 50
 
 export function Calendar({ year, month, today, entriesFor, hasNote, onPick, onSwipe, slide }: {
   year: number
@@ -25,23 +22,13 @@ export function Calendar({ year, month, today, entriesFor, hasNote, onPick, onSw
   /** Which way the last month change went, for the slide-in. */
   slide: number
 }) {
-  const start = useRef<{ x: number; y: number } | null>(null)
+  const swipe = useSwipe(onSwipe)
   return (
     <div
       className="calendar"
       role="grid"
       aria-label="Journal calendar (swipe left or right to change month)"
-      onTouchStart={(e) => { const t = e.touches[0]; start.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null }}
-      onTouchMove={(e) => { if (e.touches.length > 1) start.current = null }}
-      onTouchEnd={(e) => {
-        const s = start.current
-        start.current = null
-        if (!s) return
-        const t = e.changedTouches[0]
-        const dx = t.clientX - s.x
-        const dy = t.clientY - s.y
-        if (Math.abs(dx) >= SWIPE_MIN && Math.abs(dx) > Math.abs(dy) * 1.5) onSwipe(dx < 0 ? 1 : -1)
-      }}
+      {...swipe}
     >
       <div className="cal-row cal-head" role="row">
         {WEEKDAYS.map((d) => <div key={d} role="columnheader" className="cal-weekday">{d}</div>)}

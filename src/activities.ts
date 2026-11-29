@@ -19,7 +19,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'music', emoji: '🎸', label: 'Music' },
   { id: 'sourdough', emoji: '🍞', label: 'Sourdough', popup: 'sourdough' },
   { id: 'photos', emoji: '📷', label: 'Photos' },
-  { id: 'game', emoji: '🎮', label: 'Video game', link: 'https://games.damian-mus.uk/' },
+  { id: 'game', emoji: '🎮', label: 'Video game' },
   { id: 'keto', emoji: '🥑', label: 'Keto', popup: 'keto' },
   { id: 'alcohol', emoji: '🍷', label: 'Alcohol', popup: 'drinks' },
   { id: 'other', emoji: '✨', label: 'Something else' },
