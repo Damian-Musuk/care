@@ -9,6 +9,7 @@ import { EditorSetup } from './EditorSetup'
 import { EntryForm, type EntryDraft } from './EntryForm'
 import { explain, getToken, loadLatest, save, setToken as storeToken, type Change } from './github'
 import { newId } from './images'
+import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
 import { ringsClosed, ringsFromUrl } from './ringsData'
 import { DAILY_FILES_FROM, HEALTH_ACTIVITIES, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
@@ -38,6 +39,7 @@ export default function App() {
   const [incomingRings, setIncomingRings] = useState(() => ringsFromUrl(location.search))
   const [journal, setJournal] = useState<Journal>(EMPTY_JOURNAL)
   const [wordle, setWordle] = useState<WordleData>(EMPTY_WORDLE)
+  const [popup, setPopup] = useState<'keto' | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [health, setHealth] = useState<Partial<Record<HealthActivity, Record<string, number>>>>({})
   // Totals from the daily files, kept apart so a monthly file loading later can't overwrite them.
@@ -399,11 +401,14 @@ export default function App() {
           {ACTIVITIES.map((a) => (
             <li key={a.id} className={monthCounts[a.id] ? '' : 'is-zero'}>
               <span aria-hidden>{a.emoji}</span>{' '}
-              {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a> : a.label}{' '}
+              {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a>
+                : a.popup ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
+                : a.label}{' '}
               <b>({monthCounts[a.id] ?? 0})</b>
             </li>
           ))}
         </ul>
+        {popup === 'keto' && <KetoGrid onClose={() => setPopup(null)} />}
 
         {editing && (
           <button className="btn btn-primary fab" onClick={() => { setSelected(today); setEditingEntry({ id: newId(), activity: '' }) }}>

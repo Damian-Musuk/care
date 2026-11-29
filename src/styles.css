@@ -152,7 +152,6 @@ button.cal-cell:hover { background: var(--green-soft); }
 .legend { list-style: none; padding: 0; margin: 14px 2px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 0.9rem; }
 .legend span { font-family: var(--emoji); }
 .legend b { font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
-.legend a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .legend .is-zero b { color: var(--muted); font-weight: 400; }
 
 /* ---------- Modals ---------- */
@@ -338,3 +337,46 @@ textarea { resize: vertical; }
   .legend { margin-top: 10px; }
   .fab { min-height: 40px; bottom: calc(10px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- Keto food grid ---------- */
+
+.legend a, .legend-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.legend-link { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
+
+.keto {
+  border: 0; padding: 0; margin: 0; background: var(--bg); color: var(--text);
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.keto:not([open]) { display: none; }
+.keto::backdrop { background: var(--bg); }
+.keto-head {
+  flex: none; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+}
+.keto-head h2 { font-size: 1.15rem; margin: 0; }
+.keto-head h2 span { font-family: var(--emoji); }
+.keto-key { display: flex; align-items: center; gap: 5px; font-size: 0.82rem; color: var(--muted); }
+.keto-key i { width: 12px; height: 12px; border-radius: 4px; margin-left: 6px; }
+.keto-sort { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: auto; }
+.keto-sort button { border: 0; background: var(--card); padding: 6px 12px; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.keto-sort button.is-on { background: var(--green); color: var(--bg); }
+.keto-close { flex: none; }
+.keto-grid {
+  flex: 1; min-height: 0; display: grid; gap: 4px;
+  padding: 0 max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+}
+.keto-cell {
+  container-type: size; min-width: 0; min-height: 0; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqh;
+  color: #fff; overflow: hidden; padding: 2px;
+}
+.keto-emoji { font-family: var(--emoji); font-size: 42cqmin; line-height: 1; }
+.keto-name {
+  font-size: clamp(8px, 12cqmin, 15px); font-weight: 650; line-height: 1.1; text-align: center;
+  max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.k-yes { background: #2f9e55; }
+.k-some { background: #e58a1f; }
+.k-no { background: #d0443a; }
