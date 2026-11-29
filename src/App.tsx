@@ -35,6 +35,9 @@ function readUrl() {
   }
 }
 
+/** Ratings hidden from visitors (Australian MA15+, R18+, X18+, Refused Classification). */
+const ADULT_RATINGS = /^(MA ?15|R ?18|X ?18|RC)/i
+
 export default function App() {
   const [initial] = useState(readUrl)
   // Rings sent by the iPhone Shortcut, waiting to be saved.
@@ -91,7 +94,7 @@ export default function App() {
   }, [token])
 
   // Games played, from games.damian-mus.uk's "Last played" dates (kept by the hourly importer).
-  const [gamesPlayed, setGamesPlayed] = useState<Record<string, { name: string; play?: string; img?: string }[]>>({})
+  const [gamesPlayed, setGamesPlayed] = useState<Record<string, { name: string; play?: string; img?: string; classification?: string }[]>>({})
   useEffect(() => {
     const url = token
       ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/games-played.json`
@@ -212,13 +215,14 @@ export default function App() {
     const walked: Entry[] = n !== undefined
       ? [{ id: `steps:${key}`, activity: 'steps', auto: true, steps: n, title: `${n.toLocaleString('en-AU')} steps`, note: n >= STEP_GOAL ? 'Step goal reached.' : `Goal is ${STEP_GOAL.toLocaleString('en-AU')}.`, noEmoji: n < STEP_GOAL }]
       : []
-    const played = gamesPlayed[key] ?? []
+    // Visitors don't see games rated MA15+ or R18+; the editor sees everything.
+    const played = (gamesPlayed[key] ?? []).filter((g) => editing || !ADULT_RATINGS.test(g.classification ?? ''))
     const games: Entry[] = played.length
       ? [{ id: `game:${key}`, activity: 'game', auto: true, title: played.length === 1 ? played[0].name : `${played.length} games`,
           games: played, link: 'https://games.damian-mus.uk/' }]
       : []
     return [...rings, ...walked, ...(w ? [w] : []), ...games, ...(journal.days[key]?.entries ?? [])]
-  }, [journal, wordleByDate, health, daily, gamesPlayed])
+  }, [journal, wordleByDate, health, daily, gamesPlayed, editing])
 
   const hasNote = useCallback((key: string) => !!journal.days[key]?.note, [journal])
 
