@@ -173,11 +173,11 @@ export default function App() {
     }
   }, [view, token])
 
-  // Year and Decade views: one bundled file per year (made at build time from the monthly files).
-  // What the Month view loaded wins, as it can be newer.
+  // One bundled file per year (made at build time from the monthly files and the Shortcut's activity files).
+  // The Year and Decade views need it; the Month view uses it for old months that only have activity-YYYY-MM.json.
+  // What the Month view loaded itself wins, as it can be newer.
   const yearFiles = useRef(new Set<number>())
   useEffect(() => {
-    if (mode === 'month') return
     const first = mode === 'year' ? view.year : Math.floor(view.year / 10) * 10
     const last = mode === 'year' ? view.year : first + 9
     for (let y = Math.max(first, HEALTH_FROM_YEAR); y <= Math.min(last, parseKey(todayKey()).year); y++) {

@@ -8,6 +8,18 @@ import { defineConfig, type Plugin } from 'vite'
  * Year and Decade views load a handful of files instead of hundreds. The monthly and daily files are
  * still published as they are, for the Month view.
  */
+const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }
+
+/** "1 Dec 2017 at 1:00 am" or "2017-12-01…" → "2017-12-01". */
+function dayKey(text: string | undefined): string | null {
+  if (!text) return null
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text)
+  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`
+  const m = /^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/.exec(text.trim())
+  const month = m && MONTHS[m[2].toLowerCase()]
+  return month ? `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}` : null
+}
+
 function healthByYear(): Plugin {
   return {
     name: 'health-by-year',
@@ -19,12 +31,26 @@ function healthByYear(): Plugin {
       for (const name of readdirSync(dir)) {
         const monthly = name.match(/^(steps|move|exercise|stand)-((\d{4})-\d{2})\.json$/)
         const dayFile = name.match(/^activity-((\d{4})-\d{2}-\d{2})\.json$/)
+        const monthFile = name.match(/^activity-((\d{4})-\d{2})\.json$/)
         try {
           if (monthly) {
             const months = year(monthly[3]).months
             ;(months[monthly[2]] ??= {})[monthly[1]] = JSON.parse(readFileSync(resolve(dir, name), 'utf8'))
           } else if (dayFile) {
             year(dayFile[2]).daily[dayFile[1]] = readFileSync(resolve(dir, name), 'utf8')
+          } else if (monthFile) {
+            // A whole month of hourly rows (the Shortcut looped by month): split it into days.
+            const days = new Map<string, Set<string>>()
+            for (const line of readFileSync(resolve(dir, name), 'utf8').split(/\r?\n|\},\s*\{/)) {
+              const day = dayKey(/"date"\s*:\s*"([^"]+)"/.exec(line)?.[1])
+              if (!day) continue
+              // The same hour can be in two months' files (a range ending at midnight); count it once.
+              days.set(day, (days.get(day) ?? new Set()).add(line.trim().replace(/^\{|\}?,?$/g, '')))
+            }
+            for (const [day, lines] of days) {
+              const daily = year(day.slice(0, 4)).daily
+              daily[day] ??= [...lines].map((l) => `{${l}}`).join('\n')
+            }
           }
         } catch { /* a broken file just doesn't show in the Year and Decade views */ }
       }
