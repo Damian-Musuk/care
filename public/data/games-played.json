@@ -2,140 +2,168 @@
  "2026-11-09": [
   {
    "name": "Bendy and the Dark Revival",
-   "play": "vorpX"
+   "play": "vorpX",
+   "classification": "MA15+"
   }
  ],
  "2026-11-10": [
   {
    "name": "Eastshade",
-   "play": "vorpX"
+   "play": "vorpX",
+   "classification": "G"
   },
   {
    "name": "Fracked",
-   "play": "VR"
+   "play": "VR",
+   "classification": "M"
   },
   {
    "name": "Half-Life: Alyx",
-   "play": "VR"
+   "play": "VR",
+   "classification": "MA15+"
   },
   {
    "name": "Little Nightmares VR: Altered Echoes",
    "play": "VR",
-   "img": "https://games.damian-mus.uk/img/Little%20Nightmares%20VR%20Altered%20Echoes.png"
+   "img": "https://games.damian-mus.uk/img/Little%20Nightmares%20VR%20Altered%20Echoes.png",
+   "classification": "M"
   },
   {
    "name": "Tomb Raider C - Shadow of the Tomb Raider",
    "play": "VR Mod",
-   "img": "https://games.damian-mus.uk/img/Tomb%20Raider%20C%20-%20Shadow%20of%20the%20Tomb%20Raider.png"
+   "img": "https://games.damian-mus.uk/img/Tomb%20Raider%20C%20-%20Shadow%20of%20the%20Tomb%20Raider.png",
+   "classification": "MA15+"
   }
  ],
  "2026-11-12": [
   {
    "name": "ADR1FT",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "M"
   },
   {
    "name": "Alien: Isolation",
    "play": "VR Mod",
-   "img": "https://games.damian-mus.uk/img/Alien%20Isolation.png"
+   "img": "https://games.damian-mus.uk/img/Alien%20Isolation.png",
+   "classification": "MA15+"
   },
   {
    "name": "Aliens: Fireteam Elite",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "MA15+"
   },
   {
    "name": "Crysis",
    "play": "VR Mod",
-   "img": "https://images.gog.com/7a1c5c6cba62ca8f6dc7e298324890521a0dffeba8a7819f805240c43cdfbf08_glx_vertical_cover.jpg?namespace=gamesdb"
+   "img": "https://images.gog.com/7a1c5c6cba62ca8f6dc7e298324890521a0dffeba8a7819f805240c43cdfbf08_glx_vertical_cover.jpg?namespace=gamesdb",
+   "classification": "MA15+"
   },
   {
    "name": "Cyberpunk 2077",
    "play": "VR Mod",
-   "img": "https://images.gog.com/8b37ef624d6f8a4092c43daed92660cde499434f8c0a2078f342bc34f4e752f2_glx_vertical_cover.jpg?namespace=gamesdb"
+   "img": "https://images.gog.com/8b37ef624d6f8a4092c43daed92660cde499434f8c0a2078f342bc34f4e752f2_glx_vertical_cover.jpg?namespace=gamesdb",
+   "classification": "MA15+"
   },
   {
    "name": "Frictional Game 4 - Amnesia: The Dark Descent",
-   "play": "VR Mod"
+   "play": "VR Mod",
+   "classification": "M"
   },
   {
    "name": "STAR WARS Jedi: Survivor™",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "M"
   },
   {
    "name": "TRON 2.0",
-   "play": "vorpX"
+   "play": "vorpX",
+   "classification": "M"
   }
  ],
  "2026-11-18": [
   {
    "name": "Aliens vs. Predator",
-   "play": "VR Mod"
+   "play": "VR Mod",
+   "classification": "MA15+"
   },
   {
    "name": "Marvel’s Spider-Man Remastered",
-   "play": "VR Mod"
+   "play": "VR Mod",
+   "classification": "M"
   }
  ],
  "2026-11-20": [
   {
    "name": "Alba - A Wildlife Adventure",
    "play": "VR Mod",
-   "img": "https://games.damian-mus.uk/img/Alba%20-%20A%20Wildlife%20Adventure.png"
+   "img": "https://games.damian-mus.uk/img/Alba%20-%20A%20Wildlife%20Adventure.png",
+   "classification": "G"
   },
   {
    "name": "Avatar: Frontiers of Pandora",
    "play": "REAL",
-   "img": "https://games.damian-mus.uk/img/Avatar%20Frontiers%20of%20Pandora.png"
+   "img": "https://games.damian-mus.uk/img/Avatar%20Frontiers%20of%20Pandora.png",
+   "classification": "M"
   },
   {
    "name": "Bootstrap Island",
-   "play": "VR"
+   "play": "VR",
+   "classification": "M"
   },
   {
    "name": "Cloudpunk",
-   "play": "VR Mod"
+   "play": "VR Mod",
+   "classification": "M"
   },
   {
    "name": "Crash Bandicoot™ 4: It’s About Time",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "PG"
   }
  ],
  "2026-11-21": [
   {
    "name": "Assetto Corsa (Content Manager)",
    "play": "VR",
-   "img": "https://games.damian-mus.uk/img/Assetto%20Corsa.png"
+   "img": "https://games.damian-mus.uk/img/Assetto%20Corsa.png",
+   "classification": "G"
   }
  ],
  "2026-11-22": [
   {
    "name": "Cities: Skylines",
    "play": "Flat",
-   "img": "https://games.damian-mus.uk/img/Cities%20Skylines.png"
+   "img": "https://games.damian-mus.uk/img/Cities%20Skylines.png",
+   "classification": "G"
   },
   {
    "name": "GRID",
-   "play": "No 3D"
+   "play": "No 3D",
+   "classification": "G"
   },
   {
    "name": "RiME",
    "play": "UEVR",
-   "img": "https://games.damian-mus.uk/img/RiME.png"
+   "img": "https://games.damian-mus.uk/img/RiME.png",
+   "classification": "PG"
   },
   {
    "name": "STAR WARS Jedi - Fallen Order™",
    "play": "UEVR",
-   "img": "https://games.damian-mus.uk/img/STAR%20WARS%20Jedi%20-%20Fallen%20Order.png"
+   "img": "https://games.damian-mus.uk/img/STAR%20WARS%20Jedi%20-%20Fallen%20Order.png",
+   "classification": "M"
   },
   {
    "name": "Twin Mirror",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "M"
   }
  ],
  "2026-11-29": [
   {
    "name": "Gravel",
-   "play": "UEVR"
+   "play": "UEVR",
+   "classification": "PG"
   }
  ]
 }
