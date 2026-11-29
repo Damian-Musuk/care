@@ -90,6 +90,18 @@ export default function App() {
     return () => { cancelled = true }
   }, [token])
 
+  // Games played, from games.damian-mus.uk's "Last played" dates (kept by the hourly importer).
+  const [gamesPlayed, setGamesPlayed] = useState<Record<string, { name: string; play?: string; img?: string }[]>>({})
+  useEffect(() => {
+    const url = token
+      ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/games-played.json`
+      : '/data/games-played.json'
+    fetch(url, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : {}))
+      .then(setGamesPlayed)
+      .catch(() => {})
+  }, [token])
+
   useEffect(() => {
     fetch('/data/wordle-answers.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : {}))
@@ -200,8 +212,13 @@ export default function App() {
     const walked: Entry[] = n !== undefined
       ? [{ id: `steps:${key}`, activity: 'steps', auto: true, steps: n, title: `${n.toLocaleString('en-AU')} steps`, note: n >= STEP_GOAL ? 'Step goal reached.' : `Goal is ${STEP_GOAL.toLocaleString('en-AU')}.`, noEmoji: n < STEP_GOAL }]
       : []
-    return [...rings, ...walked, ...(w ? [w] : []), ...(journal.days[key]?.entries ?? [])]
-  }, [journal, wordleByDate, health, daily])
+    const played = gamesPlayed[key] ?? []
+    const games: Entry[] = played.length
+      ? [{ id: `game:${key}`, activity: 'game', auto: true, title: played.length === 1 ? played[0].name : `${played.length} games`,
+          games: played, link: 'https://games.damian-mus.uk/' }]
+      : []
+    return [...rings, ...walked, ...(w ? [w] : []), ...games, ...(journal.days[key]?.entries ?? [])]
+  }, [journal, wordleByDate, health, daily, gamesPlayed])
 
   const hasNote = useCallback((key: string) => !!journal.days[key]?.note, [journal])
 

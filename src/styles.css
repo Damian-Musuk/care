@@ -479,3 +479,13 @@ textarea { resize: vertical; }
 .dr-recipe { margin: 0; font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
 .dr-method { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
 .dr-empty { text-align: center; color: var(--muted); margin-top: 40px; }
+
+.games-list { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+.games-list li { display: flex; align-items: center; gap: 10px; }
+.games-list img, .game-noimg {
+  flex: none; width: 44px; height: 58px; border-radius: 6px; object-fit: cover; background: var(--card-2);
+  display: grid; place-items: center; font-family: var(--emoji); font-size: 1.3rem;
+}
+.games-list div { display: flex; flex-direction: column; min-width: 0; }
+.games-list b { font-weight: 650; line-height: 1.25; }
+.games-list small { color: var(--muted); font-size: 0.82rem; }

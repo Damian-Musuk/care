@@ -12,6 +12,7 @@ function linkLabel(url: string): string {
     const host = new URL(url).hostname.replace(/^www\./, '')
     if (host.endsWith('alltrails.com')) return 'See the walk on AllTrails'
     if (host === 'songs.damian-mus.uk') return 'Listen to the song'
+    if (host === 'games.damian-mus.uk') return 'See all my games'
     if (host.endsWith('icloud.com')) return 'Open in iCloud'
     return `Open ${host}`
   } catch {
@@ -139,7 +140,7 @@ export function DayView({ date, note, entries, editing, busy, photoUrl, onClose,
                     <div className="entry-kind">{a.label}</div>
                     {entry.title && <h3 className="entry-title">{entry.title}</h3>}
                   </div>
-                  {editing && entry.activity !== 'steps' && (
+                  {editing && entry.activity !== 'steps' && !entry.id.startsWith('game:') && (
                     <div className="entry-actions">
                       {entry.auto ? (
                         <button className="icon-btn" title="Hide this Wordle" aria-label="Hide this Wordle" onClick={() => onHideWordle(entry)} disabled={busy}><EyeOff size={17} /></button>
@@ -152,6 +153,18 @@ export function DayView({ date, note, entries, editing, busy, photoUrl, onClose,
                     </div>
                   )}
                 </div>
+                {!!entry.games?.length && (
+                  <ul className="games-list">
+                    {entry.games.map((g) => (
+                      <li key={g.name}>
+                        {g.img
+                          ? <img src={g.img} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.replaceWith(Object.assign(document.createElement('span'), { className: 'game-noimg', textContent: '🎮' })) }} />
+                          : <span className="game-noimg" aria-hidden>🎮</span>}
+                        <div><b>{g.name}</b>{g.play && <small>{g.play}</small>}</div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {entry.note && <p className="entry-note">{entry.note}</p>}
                 {entry.link && (
                   <a className="entry-link" href={entry.link} target="_blank" rel="noreferrer">

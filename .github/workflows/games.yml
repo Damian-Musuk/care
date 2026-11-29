@@ -1,0 +1,46 @@
+name: Import games played
+
+# Every hour: read the "Last played" dates from games.damian-mus.uk and add any new ones to
+# public/data/games-played.json, so each day a game was played gets a 🎮 on the calendar.
+# Run it now from the Actions tab: Import games played > Run workflow.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: games
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Read last played dates
+        run: node scripts/import-games.mjs
+
+      - name: Save them
+        run: |
+          git add public/data/games-played.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "Games importer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update games played"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

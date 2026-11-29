@@ -19,6 +19,8 @@ export interface Entry {
   rings?: Rings
   /** Set on the day's step count entry. */
   steps?: number
+  /** Games played that day, from games.damian-mus.uk. */
+  games?: { name: string; play?: string; img?: string }[]
   /** Don't show this entry's emoji on the calendar (rings that weren't all closed). */
   noEmoji?: boolean
 }
