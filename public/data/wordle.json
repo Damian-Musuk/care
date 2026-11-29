@@ -15134,6 +15134,16 @@
         "WOOZY"
       ],
       "answer": "WOOZY"
+    },
+    "AD7D68D1-581D-47B8-8CA6-B3E7B110E3B4": {
+      "date": "2026-11-29",
+      "file": "wordle/2026-11-29-ad7d68d158.jpg",
+      "guesses": [
+        "WOOZY",
+        "DRINK",
+        "PEONY"
+      ],
+      "answer": "PEONY"
     }
   },
   "hidden": []
