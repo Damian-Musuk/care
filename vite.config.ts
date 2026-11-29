@@ -45,7 +45,10 @@ function healthByYear(): Plugin {
         try {
           if (monthly) {
             const months = year(monthly[3]).months
-            ;(months[monthly[2]] ??= {})[monthly[1]] = readHealthList(readFileSync(resolve(dir, name), 'utf8'))
+            // Only rows from the file's own month (a looped Shortcut once wrote other months into wrong files).
+            const rows = readHealthList(readFileSync(resolve(dir, name), 'utf8'))
+              .filter((r) => dayKey((r as { date?: string }).date)?.startsWith(monthly[2]))
+            ;(months[monthly[2]] ??= {})[monthly[1]] = rows
           } else if (dayFile) {
             year(dayFile[2]).daily[dayFile[1]] = readFileSync(resolve(dir, name), 'utf8')
           } else if (monthFile) {

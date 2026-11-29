@@ -143,7 +143,9 @@ export default function App() {
         fetch(url, { cache: 'no-cache' })
           .then((r) => (r.ok ? r.text() : '[]'))
           .then((text) => {
-            const found = parseHealthFile(activity, readHealthList(text))
+            // Only days in the file's own month (a looped Shortcut once wrote other months into wrong files).
+            const found = Object.fromEntries(Object.entries(parseHealthFile(activity, readHealthList(text)))
+              .filter(([date]) => name.includes(date.slice(0, 7))))
             if (Object.keys(found).length) setHealth((h) => ({ ...h, [activity]: { ...h[activity], ...found } }))
           })
           .catch(() => healthFiles.current.delete(key))
