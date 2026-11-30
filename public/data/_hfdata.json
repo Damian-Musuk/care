@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-11-26T14:01:46",
+    "weightKg": 80.3,
+    "bmi": 27.7,
+    "bodyFatPct": 30.8,
+    "musclePct": 51.1,
+    "bodyWaterPct": 50.7,
+    "boneMassKg": 2.8,
+    "bmrKcal": 1502,
+    "proteinPct": 14.7,
+    "metabolicAge": 70,
+    "visceralFat": 16,
+    "subcutaneousFatPct": 27.6
+  },
+  {
+    "date": "2026-11-28T11:54:24",
+    "weightKg": 80.1,
+    "bmi": 27.7,
+    "bodyFatPct": 30.8,
+    "musclePct": 51.1,
+    "bodyWaterPct": 50.7,
+    "boneMassKg": 2.8,
+    "bmrKcal": 1500,
+    "proteinPct": 14.7,
+    "metabolicAge": 70,
+    "visceralFat": 16,
+    "subcutaneousFatPct": 27.6
+  },
+  {
+    "date": "2026-11-29T12:32:06",
+    "weightKg": 80.6,
+    "bmi": 27.8,
+    "bodyFatPct": 30.9,
+    "musclePct": 51.2,
+    "bodyWaterPct": 50.6,
+    "boneMassKg": 2.8,
+    "bmrKcal": 1506,
+    "proteinPct": 14.7,
+    "metabolicAge": 70,
+    "visceralFat": 16,
+    "subcutaneousFatPct": 27.7
+  },
+  {
+    "date": "2026-11-30T11:59:04",
+    "weightKg": 80.4,
+    "bmi": 27.8,
+    "bodyFatPct": 30.9,
+    "musclePct": 51.1,
+    "bodyWaterPct": 50.6,
+    "boneMassKg": 2.8,
+    "bmrKcal": 1504,
+    "proteinPct": 14.7,
+    "metabolicAge": 70,
+    "visceralFat": 16,
+    "subcutaneousFatPct": 27.7
+  }
+]
