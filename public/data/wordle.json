@@ -15144,6 +15144,17 @@
         "PEONY"
       ],
       "answer": "PEONY"
+    },
+    "0ABAA572-8063-41C4-9611-BFE7FCC54B71": {
+      "date": "2026-11-30",
+      "file": "wordle/2026-11-30-0abaa57280.jpg",
+      "guesses": [
+        "PEONY",
+        "MOULD",
+        "SHARK",
+        "WORTH"
+      ],
+      "answer": "WORTH"
     }
   },
   "hidden": []
