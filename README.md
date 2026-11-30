@@ -57,6 +57,11 @@ Steps, Stand Time (minutes), Active Calories (kJ) and Exercise Time, e.g.
 `{"date" : "27 Nov 2026 at 9:00 am", "Steps" : "770"}`. Its totals win over the monthly files for that day.
 Days before `DAILY_FILES_FROM` in `src/healthData.ts` aren't looked for.
 
+**Weight:** smart-scale weigh-ins live in `public/data/_hfdata.json` (`[{"date":"2026-11-30T11:59:04","weightKg":80.4,"bmi":…,"bodyFatPct":…}, …]`),
+added by Claude from the scale's export. ⚖️ shows on days with a weigh-in (last in the day's list, with the change since the
+previous one). In the legend, *Weight (80.3)* is the average for the month, year or decade on screen; tap it for a chart and
+the body stats for that period (`src/WeightStats.tsx`).
+
 In a day's view, swipe left or right (or use the ‹ › buttons or arrow keys) to move between days.
 
 ## Run it

@@ -14,6 +14,8 @@ import { newId } from './images'
 import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
 import { SourdoughGuide } from './SourdoughGuide'
+import { average, change, kg, readWeights, weightsByDay, type WeightReading } from './weight'
+import { WeightStats } from './WeightStats'
 import { ringsClosed, ringsFromUrl } from './ringsData'
 import { ASSUMED_STAND_HOURS, DAILY_FILES_FROM, HEALTH_ACTIVITIES, readHealthList, STAND_ASSUMED_BEFORE, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
 import type { Entry, Journal, Photo, Rings, WordleData, WordleDay } from './types'
@@ -57,7 +59,7 @@ export default function App() {
   const [journal, setJournal] = useState<Journal>(EMPTY_JOURNAL)
   const [wordle, setWordle] = useState<WordleData>(EMPTY_WORDLE)
   const [mode, setMode] = useState<Mode>(initial.mode)
-  const [popup, setPopup] = useState<'keto' | 'sourdough' | 'drinks' | null>(null)
+  const [popup, setPopup] = useState<'keto' | 'sourdough' | 'drinks' | 'weight' | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [health, setHealth] = useState<Partial<Record<HealthActivity, Record<string, number>>>>({})
   // Totals from the daily files, kept apart so a monthly file loading later can't overwrite them.
@@ -117,6 +119,19 @@ export default function App() {
       .then(setGamesPlayed)
       .catch(() => {})
   }, [token])
+
+  // Smart-scale weigh-ins (public/data/_hfdata.json).
+  const [weights, setWeights] = useState<WeightReading[]>([])
+  useEffect(() => {
+    const url = token
+      ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/_hfdata.json`
+      : '/data/_hfdata.json'
+    fetch(url, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => setWeights(readWeights(d)))
+      .catch(() => {})
+  }, [token])
+  const weightDays = useMemo(() => weightsByDay(weights), [weights])
 
   useEffect(() => {
     fetch('/data/wordle-answers.json', { cache: 'no-cache' })
@@ -275,8 +290,22 @@ export default function App() {
       ? [{ id: `game:${key}`, activity: 'game', auto: true, title: played.length === 1 ? played[0].name : `${played.length} games`,
           games: played, link: 'https://games.damian-mus.uk/' }]
       : []
-    return [...rings, ...walked, ...(w ? [w] : []), ...games, ...(journal.days[key]?.entries ?? [])]
-  }, [journal, wordleByDate, health, daily, gamesPlayed, editing])
+    // The day's weigh-in goes last, compared with the one before it.
+    const wr = weightDays.get(key)
+    let weighed: Entry[] = []
+    if (wr) {
+      const i = weights.indexOf(wr)
+      const prev = weights.slice(0, i).reverse().find((r) => r.date.slice(0, 10) < key)
+      const bits = [
+        wr.bodyFatPct !== undefined && `Body fat ${wr.bodyFatPct}%`,
+        wr.musclePct !== undefined && `Muscle ${wr.musclePct}%`,
+        wr.bmi !== undefined && `BMI ${wr.bmi}`,
+      ].filter(Boolean).join(' · ')
+      const since = prev ? `${change(wr.weightKg - prev.weightKg)} since ${longDate(prev.date.slice(0, 10))}.` : ''
+      weighed = [{ id: `weight:${key}`, activity: 'weight', auto: true, title: kg(wr.weightKg), weight: wr, note: [bits, since].filter(Boolean).join('\n') }]
+    }
+    return [...rings, ...walked, ...(w ? [w] : []), ...games, ...(journal.days[key]?.entries ?? []), ...weighed]
+  }, [journal, wordleByDate, health, daily, gamesPlayed, editing, weightDays, weights])
 
   const hasNote = useCallback((key: string) => !!journal.days[key]?.note, [journal])
 
@@ -463,6 +492,11 @@ export default function App() {
     return { periodCounts: counts, cells }
   }, [mode, view, decadeStart, monthActivities, t.year, t.month])
 
+  // ⚖️ in the legend shows the average weight for the period on screen.
+  const weightPrefix = mode === 'month' ? `${view.year}-${String(view.month + 1).padStart(2, '0')}` : mode === 'year' ? String(view.year) : String(decadeStart).slice(0, 3)
+  const weightAvg = average([...weightDays.values()].filter((r) => r.date.startsWith(weightPrefix)))
+  const periodName = mode === 'month' ? monthTitle(view.year, view.month) : mode === 'year' ? String(view.year) : `the ${decadeStart}s`
+
   return (
     <div className="app">
       <header className="top">
@@ -530,18 +564,19 @@ export default function App() {
 
         <ul className="legend" aria-label="What the emojis mean">
           {ACTIVITIES.map((a) => (
-            <li key={a.id} className={periodCounts[a.id] ? '' : 'is-zero'}>
+            <li key={a.id} className={(a.id === 'weight' ? weightAvg : periodCounts[a.id]) ? '' : 'is-zero'}>
               <span aria-hidden>{a.emoji}</span>{' '}
               {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a>
                 : a.popup ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
                 : a.label}{' '}
-              <b>({periodCounts[a.id] ?? 0})</b>
+              <b>({a.id === 'weight' ? (weightAvg === undefined ? '–' : weightAvg.toFixed(1)) : periodCounts[a.id] ?? 0})</b>
             </li>
           ))}
         </ul>
         {popup === 'keto' && <KetoGrid onClose={() => setPopup(null)} />}
         {popup === 'sourdough' && <SourdoughGuide onClose={() => setPopup(null)} />}
         {popup === 'drinks' && <DrinksGuide onClose={() => setPopup(null)} />}
+        {popup === 'weight' && <WeightStats readings={weights} prefix={weightPrefix} periodName={periodName} onClose={() => setPopup(null)} />}
 
         {editing && (
           <button className="btn btn-primary fab" onClick={() => { setSelected(today); setEditingEntry({ id: newId(), activity: '' }) }}>

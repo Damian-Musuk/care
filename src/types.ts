@@ -21,6 +21,8 @@ export interface Entry {
   steps?: number
   /** Games played that day, from games.damian-mus.uk. */
   games?: { name: string; play?: string; img?: string }[]
+  /** Set on the day's weigh-in, from the smart scale. */
+  weight?: import('./weight').WeightReading
   /** Don't show this entry's emoji on the calendar (rings that weren't all closed). */
   noEmoji?: boolean
 }

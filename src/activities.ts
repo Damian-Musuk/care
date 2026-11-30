@@ -8,7 +8,7 @@ export interface Activity {
   /** Optional web page the legend label links to (opens in a new tab). */
   link?: string
   /** Optional popup the legend label opens instead of a link. */
-  popup?: 'keto' | 'sourdough' | 'drinks'
+  popup?: 'keto' | 'sourdough' | 'drinks' | 'weight'
 }
 
 export const ACTIVITIES: Activity[] = [
@@ -23,6 +23,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'keto', emoji: '🥑', label: 'Keto', popup: 'keto' },
   { id: 'alcohol', emoji: '🍷', label: 'Alcohol', popup: 'drinks' },
   { id: 'other', emoji: '✨', label: 'Something else' },
+  { id: 'weight', emoji: '⚖️', label: 'Weight', popup: 'weight' },
 ]
 
 const byId = new Map(ACTIVITIES.map((a) => [a.id, a]))
