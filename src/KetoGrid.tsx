@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseButton } from './CloseButton'
 import { KetoRecipes } from './KetoRecipes'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
@@ -105,7 +105,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
             <button className={sort === 'colour' ? 'is-on' : ''} onClick={() => setSort('colour')}>Colour</button>
           </div>
         </>}
-        <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
+        <CloseButton onClick={onClose} className="keto-close" />
       </header>
       {tab === 'recipes' && <KetoRecipes />}
       <div

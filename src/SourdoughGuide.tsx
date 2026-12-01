@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseButton } from './CloseButton'
 import { useEffect, useRef, useState } from 'react'
 
 interface Step {
@@ -85,7 +85,7 @@ export function SourdoughGuide({ onClose }: { onClose: () => void }) {
           Start
           <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
         </label>
-        <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
+        <CloseButton onClick={onClose} className="keto-close" />
       </header>
 
       <div className="sd-body">

@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { CloseButton } from './CloseButton'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Photo } from './types'
 
@@ -39,7 +40,7 @@ export function Lightbox({ photos, start, photoUrl, onClose }: {
       }}
     >
       <img src={photoUrl(photos[index].src)} alt="" onClick={onClose} />
-      <button className="lb-btn lb-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
+      <CloseButton onClick={onClose} className="lb-close" />
       {photos.length > 1 && (
         <>
           <button className="lb-btn lb-prev" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft size={28} /></button>

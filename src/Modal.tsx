@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseButton } from './CloseButton'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 /** A native <dialog>: Esc and the close button both call onClose. */
@@ -27,7 +27,7 @@ export function Modal({ title, onClose, children, wide, className }: {
       <div className="modal-inner" tabIndex={-1}>
         <header className="modal-head">
           <h2>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Close"><X size={20} /></button>
+          <CloseButton onClick={onClose} />
         </header>
         {children}
       </div>

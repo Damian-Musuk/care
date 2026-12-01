@@ -1,4 +1,5 @@
-import { Heart, X } from 'lucide-react'
+import { CloseButton } from './CloseButton'
+import { Heart } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 type Base = 'Whisky' | 'Gin' | 'Vodka' | 'Rum' | 'Tequila' | 'Other'
@@ -106,7 +107,7 @@ export function DrinksGuide({ onClose }: { onClose: () => void }) {
           <button className={sort === 'az' ? 'is-on' : ''} onClick={() => setSort('az')}>A→Z</button>
           <button className={sort === 'spirit' ? 'is-on' : ''} onClick={() => setSort('spirit')}>Spirit</button>
         </div>
-        <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
+        <CloseButton onClick={onClose} className="keto-close" />
       </header>
 
       <div className="dr-filters">
