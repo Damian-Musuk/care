@@ -50,7 +50,7 @@ export function WeightStats({ readings, prefix, periodName, onClose }: {
   const lowest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg < m.weightKg ? r : m), undefined)
   const highest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg > m.weightKg ? r : m), undefined)
   const sinceStart = all.length > 1 && last ? last.weightKg - all[0].weightKg : undefined
-  const [tab, setTab] = useState<'plan' | 'weight'>('weight')
+  const [tab, setTab] = useState<'plan' | 'weight'>('plan')
 
   return (
     <Modal title={<>⚖️ {tab === 'plan' ? 'Plan' : 'Weight'} · {periodName}</>} onClose={onClose} className="weight-modal">
