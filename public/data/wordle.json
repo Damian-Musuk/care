@@ -15155,6 +15155,17 @@
         "WORTH"
       ],
       "answer": "WORTH"
+    },
+    "8C0C7F4F-366A-40CE-A28B-8C002829936D": {
+      "date": "2026-12-01",
+      "file": "wordle/2026-12-01-8c0c7f4f36.jpg",
+      "guesses": [
+        "WORTH",
+        "BLING",
+        "SCAPE",
+        "SAUCE"
+      ],
+      "answer": "SAUCE"
     }
   },
   "hidden": []
