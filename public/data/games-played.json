@@ -165,5 +165,18 @@
    "play": "UEVR",
    "classification": "PG"
   }
+ ],
+ "2026-12-01": [
+  {
+   "name": "The Elders Scrolls IV: Oblivion",
+   "play": "UEVR",
+   "img": "https://games.damian-mus.uk/img/The%20Elders%20Scrolls%20IV%20Oblivion.png",
+   "classification": "M"
+  },
+  {
+   "name": "Vertigo 2",
+   "play": "VR",
+   "classification": "M"
+  }
  ]
 }
