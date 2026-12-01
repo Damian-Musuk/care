@@ -17,13 +17,14 @@ const TILES = [
 ]
 
 const DAY = [
-  { time: 'Wake', t: 'Glass of water', d: 'Then a weak black tea.' },
-  { time: '', t: '5 km walk', d: 'Run the last 200 m. Record it on the Apple Watch.' },
-  { time: 'Home', t: 'Black coffee & a brief rest', d: '' },
-  { time: 'Mid-morning', t: 'Workout', d: 'Go hard Mon, Wed, Fri. Easier on the other days.' },
-  { time: '', t: 'Shower', d: '' },
-  { time: '11:30 am', t: 'Break the fast', d: 'Protein first. Eating window runs to 6 pm.' },
-  { time: '6 pm', t: 'Kitchen closed', d: 'No food after 6 pm, Sat to Thu.' },
+  { time: 'Wake', emoji: '💧', t: 'Glass of water', d: '' },
+  { time: '', emoji: '🍵', t: 'Weak black tea', d: '' },
+  { time: '', emoji: '🥾', t: '5 km walk', d: 'Run the last 200 m. Record it on the Apple Watch.' },
+  { time: 'Home', emoji: '☕️', t: 'Black coffee & a brief rest', d: '' },
+  { time: 'Mid-morning', emoji: '🏋️', t: 'Workout', d: 'Go hard Mon, Wed, Fri. Easier on the other days.' },
+  { time: '', emoji: '🚿', t: 'Shower', d: '' },
+  { time: '11:30 am', emoji: '🍳', t: 'Breakfast (Break the Fast)', d: 'Protein first. Eating window runs to 6 pm.' },
+  { time: '6 pm', emoji: '🌙', t: 'Kitchen closed', d: 'No food after 6 pm, Sat to Thu.' },
 ]
 
 /** Index 0 = Sunday, matching Date.getDay(). */
@@ -101,15 +102,21 @@ export function FitnessPlan({ readings }: { readings: WeightReading[] }) {
         {DAY.map((x) => (
           <li key={x.t}>
             <small>{x.time}</small>
+            <span className="plan-emoji" aria-hidden="true">{x.emoji}</span>
             <div><b>{x.t}</b>{x.d && <span className="muted"> {x.d}</span>}</div>
           </li>
         ))}
       </ol>
 
+      <div className={`plan-fast${today === 5 ? ' is-today' : ''}`}>
+        <b>💧 Fasting Friday{today === 5 ? ': today' : ''}</b>
+        <span>Water, black tea and black coffee only, from 6 pm Thursday to breakfast on Saturday. It's also sourdough prep day, ready to bake Saturday morning.</span>
+      </div>
+
       <h3 className="weight-h">The week</h3>
       <ul className="plan-week">
         {[1, 2, 3, 4, 5, 6, 0].map((i) => (
-          <li key={i} className={i === today ? 'is-today' : ''}>
+          <li key={i} className={`${i === today ? 'is-today' : ''}${i === 5 ? ' is-fast' : ''}`}>
             <b>{WEEK[i].day}</b><span>{WEEK[i].plan}</span><span aria-hidden="true">{WEEK[i].emoji}</span>
           </li>
         ))}

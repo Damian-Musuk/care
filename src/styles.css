@@ -564,7 +564,7 @@ textarea { resize: vertical; }
 .plan-tiles small, .plan-target small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
 .plan-target { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .plan-day, .plan-week { list-style: none; padding: 0; margin: 0; }
-.plan-day li { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.plan-day li { display: grid; grid-template-columns: 6.5em 1.6em 1fr; gap: 8px; align-items: start; padding: 5px 0; border-bottom: 1px solid var(--line); }
 .plan-day small { color: var(--muted); font-size: 0.8rem; padding-top: 2px; }
 .plan-day .muted { font-size: 0.9rem; }
 .plan-week li { display: grid; grid-template-columns: 3em 1fr auto; gap: 8px; padding: 5px 6px; border-bottom: 1px solid var(--line); border-radius: 8px; font-size: 0.92rem; }
@@ -580,14 +580,20 @@ textarea { resize: vertical; }
 .keto-head .keto-tabs { margin-left: 0; }
 .keto-tabs + .keto-close { margin-left: auto; }
 .keto-grid[hidden] { display: none; }
-.keto-recipes {
-  flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 12px; align-content: start;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  padding: 4px max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+.m-eggs { --base: #c79a12; } .m-chicken { --base: #c8641e; } .m-beef { --base: #b3412e; }
+.m-fish { --base: #2b78b8; } .m-treat { --base: #c2407a; } .m-all { --base: var(--green); }
+@media (prefers-color-scheme: dark) {
+  .m-eggs { --base: #e8c24a; } .m-chicken { --base: #f0965a; } .m-beef { --base: #e8796a; }
+  .m-fish { --base: #6ab0ff; } .m-treat { --base: #f08ab8; }
 }
-.recipe { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.recipe h3 { margin: 0 0 2px; font-size: 1.05rem; }
-.recipe h3 span { font-family: var(--emoji); }
-.recipe-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
-.recipe ul { margin: 0 0 8px; padding-left: 1.2em; font-size: 0.92rem; }
-.recipe ol { margin: 0; padding-left: 1.3em; font-size: 0.92rem; display: grid; gap: 3px; }
+.rc-when { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: var(--muted); background: var(--card-2); }
+.rc-meta { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.rc-steps { margin: 0; padding-left: 1.3em; color: var(--muted); font-size: 0.9rem; line-height: 1.4; display: grid; gap: 2px; }
+.rc-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.plan-emoji { font-family: var(--emoji); font-size: 1.1rem; line-height: 1.3; text-align: center; }
+.plan-fast { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: #c8561e; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.plan-fast b { font-size: 1.1rem; }
+.plan-fast span { font-size: 0.9rem; line-height: 1.4; }
+.plan-fast.is-today { box-shadow: 0 0 0 3px color-mix(in srgb, #c8561e 35%, transparent); }
+.plan-week li.is-fast b { color: #c8561e; }
+@media (prefers-color-scheme: dark) { .plan-week li.is-fast b { color: #f0965a; } }

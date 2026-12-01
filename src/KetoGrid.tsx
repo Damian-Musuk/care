@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { RECIPES } from './ketoRecipes'
+import { KetoRecipes } from './KetoRecipes'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 type Level = 'yes' | 'some' | 'no'
@@ -106,18 +106,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
         </>}
         <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
       </header>
-      {tab === 'recipes' && (
-        <div className="keto-recipes">
-          {RECIPES.map((r) => (
-            <article key={r.name} className="recipe">
-              <h3><span aria-hidden>{r.emoji}</span> {r.name}</h3>
-              <p className="recipe-meta">{r.when} · {r.time} · serves {r.serves} · protein {r.protein}</p>
-              <ul>{r.ingredients.map((x) => <li key={x}>{x}</li>)}</ul>
-              <ol>{r.steps.map((x) => <li key={x}>{x}</li>)}</ol>
-            </article>
-          ))}
-        </div>
-      )}
+      {tab === 'recipes' && <KetoRecipes />}
       <div
         ref={gridRef}
         hidden={tab !== 'foods'}

@@ -14,7 +14,7 @@ import { newId } from './images'
 import { KetoGrid } from './KetoGrid'
 import { Lightbox } from './Lightbox'
 import { SourdoughGuide } from './SourdoughGuide'
-import { average, change, kg, readWeights, weightsByDay, type WeightReading } from './weight'
+import { average, change, kg, readWeights, weightsByDay, WEIGHT_START, type WeightReading } from './weight'
 import { WeightStats } from './WeightStats'
 import { ringsClosed, ringsFromUrl } from './ringsData'
 import { ASSUMED_STAND_HOURS, DAILY_FILES_FROM, HEALTH_ACTIVITIES, readHealthList, STAND_ASSUMED_BEFORE, RING_GOALS, dailyFileName, parseDailyFile, parseHealthFile, type HealthActivity } from './healthData'
@@ -121,7 +121,9 @@ export default function App() {
   }, [token])
 
   // Smart-scale weigh-ins (public/data/_hfdata.json).
-  const [weights, setWeights] = useState<WeightReading[]>([])
+  const [allWeights, setWeights] = useState<WeightReading[]>([])
+  // Only weigh-ins from WEIGHT_START count for the popup and calendar.
+  const weights = useMemo(() => allWeights.filter((r) => r.date >= WEIGHT_START), [allWeights])
   useEffect(() => {
     const url = token
       ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/_hfdata.json`
@@ -494,7 +496,9 @@ export default function App() {
 
   // ⚖️ in the legend shows the average weight for the period on screen.
   const weightPrefix = mode === 'month' ? `${view.year}-${String(view.month + 1).padStart(2, '0')}` : mode === 'year' ? String(view.year) : String(decadeStart).slice(0, 3)
-  const weightAvg = average([...weightDays.values()].filter((r) => r.date.startsWith(weightPrefix)))
+  const weightAvg = average([...weightsByDay(allWeights).values()].filter((r) => r.date.startsWith(weightPrefix)))
+  // The popup only covers WEIGHT_START onwards, so earlier periods show the average without a link.
+  const weightLinked = [...weightDays.keys()].some((d) => d.startsWith(weightPrefix))
   const periodName = mode === 'month' ? monthTitle(view.year, view.month) : mode === 'year' ? String(view.year) : `the ${decadeStart}s`
 
   return (
@@ -563,14 +567,14 @@ export default function App() {
         </div>
 
         <ul className="legend" aria-label="What the emojis mean">
-          {ACTIVITIES.map((a) => (
-            <li key={a.id} className={(a.id === 'weight' ? weightAvg : periodCounts[a.id]) ? '' : 'is-zero'}>
-              {/* No emoji when there's nothing to count in the period on screen. */}
-              {(a.id === 'weight' ? weightAvg : periodCounts[a.id]) ? <><span aria-hidden>{a.emoji}</span>{' '}</> : null}
+          {/* Only what happened in the period on screen; a kind appears once it has something. */}
+          {ACTIVITIES.filter((a) => (a.id === 'weight' ? weightAvg : periodCounts[a.id])).map((a) => (
+            <li key={a.id}>
+              <span aria-hidden>{a.emoji}</span>{' '}
               {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a>
-                : a.popup ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
+                : a.popup && (a.id !== 'weight' || weightLinked) ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
                 : a.label}{' '}
-              <b>({a.id === 'weight' ? (weightAvg === undefined ? '–' : weightAvg.toFixed(1)) : periodCounts[a.id] ?? 0})</b>
+              <b>({a.id === 'weight' ? (weightAvg === undefined ? '–' : `${weightAvg.toFixed(1)} kg`) : periodCounts[a.id] ?? 0})</b>
             </li>
           ))}
         </ul>
