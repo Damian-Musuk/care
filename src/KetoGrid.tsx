@@ -17,6 +17,7 @@ const ALLOWED: Food[] = [
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
   yes('🍋', 'Lemon & lime'), yes('☕', 'Black coffee & tea'), yes('💧', 'Water'),
   yes('🫧', 'Soda & sparkling water'), yes('🥤', 'Zero-sugar soft drinks'),
+  yes('🍯', 'Stevia, monk fruit, erythritol & sugar-free syrups'),
   yes('🥃', 'Spirits'), yes('🍷', 'Pinot Noir, Merlot & Cab Sav'),
   // Nuts: a handful (about 30 g) a day.
   yes('🌰', 'Almonds, walnuts & Brazil nuts'),
@@ -27,16 +28,18 @@ const MODERATION: Food[] = [
   some('🥜', 'Peanuts & pistachios'), some('🫐', 'Blueberries'), some('🍅', 'Tomato'),
   some('🧅', 'Onion & garlic'), some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'), some('🥛', 'Milk'),
   some('🌭', 'Sausages'),
+  some('🍯', 'Xylitol, Splenda & maltitol'),
   some('🥂', 'Kombucha'), some('🍷', 'Shiraz, Malbec & Zinfandel'), some('🍷', 'Chardonnay, Sauv Blanc & rosé'),
 ]
 /** Red foods fill the leftover squares, most familiar first. */
 const NOT_ALLOWED: Food[] = [
-  no('🍞', 'Bread'), no('🌰', 'Cashews'), no('🍾', 'Moscato, Port & sweet wines'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
+  no('🍞', 'Bread'), no('🌰', 'Cashews'), no('🍾', 'Moscato, Port & sweet wines'),
+  no('🍯', 'Honey, sugar, maple syrup & agave'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
   no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Sugary soft drinks'),
   no('🍕', 'Pizza'), no('🍟', 'Chips'), no('🍎', 'Apples & pears'), no('🍬', 'Lollies'),
   no('🍩', 'Doughnuts'), no('🍪', 'Biscuits'), no('🍦', 'Ice cream'), no('🧃', 'Juice'),
   no('🥐', 'Pastries'), no('🍔', 'Burgers'), no('🍇', 'Grapes'), no('🍊', 'Oranges'),
-  no('🥣', 'Cereal & oats'), no('🍯', 'Honey & sugar'), no('🌽', 'Corn'), no('🍠', 'Sweet potato'),
+  no('🥣', 'Cereal & oats'), no('🌽', 'Corn'), no('🍠', 'Sweet potato'),
   no('🥞', 'Pancakes & waffles'), no('🍜', 'Noodles'), no('🥧', 'Pies'), no('🍍', 'Pineapple'),
   no('🥭', 'Mango'), no('🍉', 'Melons'), no('🫘', 'Beans & lentils'), no('🍿', 'Popcorn'),
   no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
