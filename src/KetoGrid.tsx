@@ -30,15 +30,15 @@ const MODERATION: Food[] = [
 ]
 /** Red foods fill the leftover squares, most familiar first. */
 const NOT_ALLOWED: Food[] = [
-  no('🍞', 'Bread'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
-  no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Sugary soft drink'),
+  no('🍞', 'Bread'), no('🌰', 'Cashews'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
+  no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Sugary soft drinks'),
   no('🍕', 'Pizza'), no('🍟', 'Chips'), no('🍎', 'Apples & pears'), no('🍬', 'Lollies'),
   no('🍩', 'Doughnuts'), no('🍪', 'Biscuits'), no('🍦', 'Ice cream'), no('🧃', 'Juice'),
   no('🥐', 'Pastries'), no('🍔', 'Burgers'), no('🍇', 'Grapes'), no('🍊', 'Oranges'),
   no('🥣', 'Cereal & oats'), no('🍯', 'Honey & sugar'), no('🌽', 'Corn'), no('🍠', 'Sweet potato'),
   no('🥞', 'Pancakes & waffles'), no('🍜', 'Noodles'), no('🥧', 'Pies'), no('🍍', 'Pineapple'),
   no('🥭', 'Mango'), no('🍉', 'Melons'), no('🫘', 'Beans & lentils'), no('🍿', 'Popcorn'),
-  no('🌰', 'Cashews'), no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
+  no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
   no('🍑', 'Stone fruit'), no('🍮', 'Custard & desserts'), no('🧋', 'Bubble tea'), no('🍹', 'Cocktails'),
   no('🍤', 'Battered food'), no('🍙', 'Rice crackers'), no('🥖', 'Baguette'), no('🫓', 'Flatbread'),
 ]

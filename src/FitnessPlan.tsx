@@ -17,13 +17,18 @@ const TILES = [
 ]
 
 const DAY = [
-  { time: 'Wake', emoji: '💧', t: 'Glass of water', d: '' },
-  { time: '', emoji: '🍵', t: 'Weak black tea', d: '' },
-  { time: '', emoji: '🥾', t: '5 km walk', d: 'Run the last 200 m. Record it on the Apple Watch.' },
-  { time: 'Home', emoji: '☕️', t: 'Black coffee & a brief rest', d: '' },
-  { time: 'Mid-morning', emoji: '🏋️', t: 'Workout', d: 'Go hard Mon, Wed, Fri. Easier on the other days.' },
+  { time: '7 am', emoji: '⏰', t: 'Wake', d: '' },
+  { time: '', emoji: '💧', t: 'Glass of water', d: 'Several glasses through the day.' },
+  { time: '', emoji: '☕️', t: 'Black tea', d: '' },
+  { time: '', emoji: '🥾', t: '5 km walk', d: 'Run the last 200 m.' },
+  { time: '', emoji: '🏡', t: 'Home', d: '' },
+  { time: '', emoji: '💧', t: 'Glass of water', d: '' },
+  { time: 'Mid-morning', emoji: '☕️', t: 'Black coffee', d: '' },
+  { time: '', emoji: '🧩', t: 'Wordle', d: '' },
+  { time: '', emoji: '🏋️', t: 'Workout', d: 'Go hard Mon, Wed, Fri.' },
+  { time: '', emoji: '💧', t: 'Glass of water', d: '' },
   { time: '', emoji: '🚿', t: 'Shower', d: '' },
-  { time: '11:30 am', emoji: '🍳', t: 'Breakfast (Break the Fast)', d: 'Protein first. Eating window runs to 6 pm.' },
+  { time: 'Late morning', emoji: '🍳', t: 'Breakfast (Break the Fast)', d: 'Protein first. Eating window runs to 6 pm.' },
   { time: '6 pm', emoji: '🌙', t: 'Kitchen closed', d: 'No food after 6 pm, Sat to Thu.' },
 ]
 
