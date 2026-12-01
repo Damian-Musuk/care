@@ -371,10 +371,10 @@ textarea { resize: vertical; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqh;
   color: #fff; overflow: hidden; padding: 2px;
 }
-.keto-emoji { font-family: var(--emoji); font-size: 42cqmin; line-height: 1; }
+.keto-emoji { font-family: var(--emoji); font-size: 38cqmin; line-height: 1; }
 .keto-name {
-  font-size: clamp(8px, 12cqmin, 15px); font-weight: 650; line-height: 1.1; text-align: center;
-  max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font-size: clamp(7px, 9.5cqmin, 13px); font-weight: 650; line-height: 1.1; text-align: center;
+  max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .k-yes { background: #2f9e55; }

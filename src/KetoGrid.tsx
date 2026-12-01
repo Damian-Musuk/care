@@ -16,21 +16,22 @@ const ALLOWED: Food[] = [
   yes('🥬', 'Leafy greens'), yes('🫒', 'Olives & olive oil'), yes('🍄', 'Mushrooms'),
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
   yes('🍋', 'Lemon & lime'), yes('☕', 'Black coffee & tea'), yes('💧', 'Water'),
-  // Nuts: lowest in carbs first. A handful (about 30 g) a day.
-  yes('🌰', 'Macadamias'), yes('🌰', 'Pecans'), yes('🌰', 'Brazil nuts'), yes('🌰', 'Walnuts'),
-  yes('🌰', 'Hazelnuts'), yes('🌰', 'Almonds'),
+  yes('🫧', 'Soda & sparkling water'),
+  // Nuts: a handful (about 30 g) a day.
+  yes('🌰', 'Almonds, walnuts & Brazil nuts'),
   // Berries: a small handful.
-  yes('🍓', 'Raspberries'), yes('🍓', 'Blackberries'), yes('🍓', 'Strawberries'),
+  yes('🍓', 'Strawberries, raspberries & blackberries'),
 ]
 const MODERATION: Food[] = [
-  some('🥜', 'Peanuts'), some('🌰', 'Pistachios'), some('🫐', 'Blueberries'), some('🍅', 'Tomato'),
+  some('🥜', 'Peanuts & pistachios'), some('🫐', 'Blueberries'), some('🍅', 'Tomato'),
   some('🧅', 'Onion & garlic'), some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'), some('🥛', 'Milk'),
   some('🍷', 'Dry wine & spirits'), some('🌭', 'Sausages'),
+  some('🥤', 'Diet & zero-sugar soft drinks'),
 ]
 /** Red foods fill the leftover squares, most familiar first. */
 const NOT_ALLOWED: Food[] = [
   no('🍞', 'Bread'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
-  no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Soft drink'),
+  no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Sugary soft drink'),
   no('🍕', 'Pizza'), no('🍟', 'Chips'), no('🍎', 'Apples & pears'), no('🍬', 'Lollies'),
   no('🍩', 'Doughnuts'), no('🍪', 'Biscuits'), no('🍦', 'Ice cream'), no('🧃', 'Juice'),
   no('🥐', 'Pastries'), no('🍔', 'Burgers'), no('🍇', 'Grapes'), no('🍊', 'Oranges'),
