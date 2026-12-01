@@ -17,7 +17,7 @@ const ALLOWED: Food[] = [
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
   yes('🍋', 'Lemon & lime'), yes('☕', 'Black coffee & tea'), yes('💧', 'Water'),
   yes('🫧', 'Soda & sparkling water'), yes('🥤', 'Zero-sugar soft drinks'),
-  yes('🍯', 'Stevia, monk fruit, erythritol & sugar-free syrups'),
+  yes('🍯', 'Monk fruit, stevia & sugar-free syrups'),
   yes('🥃', 'Spirits'), yes('🍷', 'Pinot Noir, Merlot & Cab Sav'),
   // Nuts: a handful (about 30 g) a day.
   yes('🌰', 'Almonds, walnuts & Brazil nuts'),
