@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import { FitnessPlan } from './FitnessPlan'
 import { Modal } from './Modal'
 import { average, change, kg, weightsByDay, type WeightReading } from './weight'
 
@@ -49,10 +50,15 @@ export function WeightStats({ readings, prefix, periodName, onClose }: {
   const lowest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg < m.weightKg ? r : m), undefined)
   const highest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg > m.weightKg ? r : m), undefined)
   const sinceStart = all.length > 1 && last ? last.weightKg - all[0].weightKg : undefined
+  const [tab, setTab] = useState<'plan' | 'weight'>('weight')
 
   return (
-    <Modal title={<>⚖️ Weight · {periodName}</>} onClose={onClose} className="weight-modal">
-      {!days.length ? (
+    <Modal title={<>⚖️ {tab === 'plan' ? 'Plan' : 'Weight'} · {periodName}</>} onClose={onClose} className="weight-modal">
+      <div className="keto-sort weight-tabs" role="group" aria-label="Show">
+        <button className={tab === 'plan' ? 'is-on' : ''} aria-pressed={tab === 'plan'} onClick={() => setTab('plan')}>Plan</button>
+        <button className={tab === 'weight' ? 'is-on' : ''} aria-pressed={tab === 'weight'} onClick={() => setTab('weight')}>Weight</button>
+      </div>
+      {tab === 'plan' ? <FitnessPlan readings={readings} /> : !days.length ? (
         <p className="muted empty">
           No weigh-ins in {periodName}.
           {all.length > 0 && <> Latest: {kg(all[all.length - 1].weightKg)} on {shortDate(all[all.length - 1].date)}.</>}

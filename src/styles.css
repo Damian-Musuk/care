@@ -554,3 +554,25 @@ textarea { resize: vertical; }
 .weight-list small { text-align: right; color: var(--muted); align-self: center; }
 .weight-modal .is-good { color: var(--green); }
 .weight-modal .is-bad { color: var(--danger); }
+
+/* Plan tab of the ⚖️ popup */
+.weight-tabs { display: flex; width: fit-content; margin: 0 auto 14px; }
+.weight-tabs button { padding: 6px 18px; }
+.plan-lede { color: var(--muted); margin: 0 0 12px; }
+.plan-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.plan-tiles > div, .plan-target > div, .plan-ladder > div { background: var(--card-2); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.plan-tiles b { font-size: 1.15rem; }
+.plan-tiles small, .plan-target small, .plan-ladder small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.plan-target { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.plan-target b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.plan-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.plan-week, .plan-list { list-style: none; padding: 0; margin: 0; }
+.plan-week li { display: grid; grid-template-columns: 3em 1fr; gap: 8px; padding: 5px 6px; border-bottom: 1px solid var(--line); border-radius: 8px; }
+.plan-week li.is-today { background: var(--green-soft); border-bottom-color: transparent; }
+.plan-week li.is-today b { color: var(--green); }
+.plan-list li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.plan-list .muted { font-size: 0.9rem; }
+.plan-ladder { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.plan-ladder .muted { font-size: 0.88rem; }
+.plan-foot { font-size: 0.88rem; margin: 16px 0 0; }
+@media (max-width: 520px) { .plan-tiles { grid-template-columns: repeat(2, 1fr); } }
