@@ -17,10 +17,14 @@ export interface WeightReading {
   subcutaneousFatPct?: number
 }
 
+/** Readings before this date are ignored (the old scale's numbers weren't reliable). */
+export const WEIGHT_START = '2026-12-01'
+
 export function readWeights(data: unknown): WeightReading[] {
   if (!Array.isArray(data)) return []
   return data
     .filter((r): r is WeightReading => !!r && typeof r.date === 'string' && typeof r.weightKg === 'number')
+    .filter((r) => r.date >= WEIGHT_START)
     .sort((a, b) => a.date.localeCompare(b.date))
 }
 

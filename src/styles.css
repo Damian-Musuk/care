@@ -571,3 +571,23 @@ textarea { resize: vertical; }
 .plan-week li.is-today { background: var(--green-soft); border-bottom-color: transparent; }
 .plan-week li.is-today b { color: var(--green); }
 @media (max-width: 520px) { .plan-tiles { grid-template-columns: repeat(2, 1fr); } }
+.plan-progress { margin-bottom: 10px; }
+.plan-progress-text { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.plan-bar { height: 8px; border-radius: 999px; background: var(--card-2); overflow: hidden; }
+.plan-bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+
+/* Keto: Foods | Recipes */
+.keto-head .keto-tabs { margin-left: 0; }
+.keto-tabs + .keto-close { margin-left: auto; }
+.keto-grid[hidden] { display: none; }
+.keto-recipes {
+  flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 12px; align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  padding: 4px max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.recipe { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.recipe h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.recipe h3 span { font-family: var(--emoji); }
+.recipe-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+.recipe ul { margin: 0 0 8px; padding-left: 1.2em; font-size: 0.92rem; }
+.recipe ol { margin: 0; padding-left: 1.3em; font-size: 0.92rem; display: grid; gap: 3px; }

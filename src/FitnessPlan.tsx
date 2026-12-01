@@ -44,7 +44,16 @@ function visceralBand(v: number) {
   return { label: 'high', cls: 'is-bad' }
 }
 
+/** The plan runs 12 weeks: scans usually show visceral fat change by then. */
+const PLAN_START = new Date(2026, 11, 1)
+const PLAN_WEEKS = 12
+
 export function FitnessPlan({ readings }: { readings: WeightReading[] }) {
+  const now = new Date()
+  const dayNo = Math.floor((now.getTime() - PLAN_START.getTime()) / 86400000)
+  const week = Math.min(PLAN_WEEKS, Math.max(1, Math.floor(dayNo / 7) + 1))
+  const end = new Date(PLAN_START.getTime() + PLAN_WEEKS * 7 * 86400000)
+  const pct = Math.min(100, Math.max(0, ((dayNo + 1) / (PLAN_WEEKS * 7)) * 100))
   const withVf = readings.filter((r) => r.visceralFat !== undefined)
   const start = withVf.find((r) => r.date >= '2026-12-01') ?? withVf[withVf.length - 1]
   const latest = withVf[withVf.length - 1]
@@ -53,6 +62,16 @@ export function FitnessPlan({ readings }: { readings: WeightReading[] }) {
 
   return (
     <div className="plan">
+      <div className="plan-progress">
+        <div className="plan-progress-text">
+          <b>{dayNo < 0 ? 'Starts 1 Dec' : `Week ${week} of ${PLAN_WEEKS}`}</b>
+          <small className="muted">1 Dec → {end.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}</small>
+        </div>
+        <div className="plan-bar" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Plan progress">
+          <i style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
       <div className="plan-tiles">
         {TILES.map((x) => <div key={x.big}><b>{x.big}</b><small>{x.small}</small></div>)}
       </div>

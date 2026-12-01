@@ -50,6 +50,11 @@ export function WeightStats({ readings, prefix, periodName, onClose }: {
   const lowest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg < m.weightKg ? r : m), undefined)
   const highest = days.reduce<WeightReading | undefined>((m, r) => (!m || r.weightKg > m.weightKg ? r : m), undefined)
   const sinceStart = all.length > 1 && last ? last.weightKg - all[0].weightKg : undefined
+  const months = useMemo(() => {
+    const byMonth = new Map<string, WeightReading[]>()
+    for (const r of all) byMonth.set(r.date.slice(0, 7), [...(byMonth.get(r.date.slice(0, 7)) ?? []), r])
+    return [...byMonth].map(([m, rs]) => ({ month: m, avg: average(rs)!, count: rs.length }))
+  }, [all])
   const [tab, setTab] = useState<'plan' | 'weight'>('plan')
 
   return (
@@ -102,6 +107,21 @@ export function WeightStats({ readings, prefix, periodName, onClose }: {
               })}
             </tbody>
           </table>
+
+          <h3 className="weight-h">Monthly averages</h3>
+          <ul className="weight-list">
+            {[...months].reverse().map((m, i, list) => {
+              const prev = list[i + 1]
+              const [y, mo] = m.month.split('-').map(Number)
+              return (
+                <li key={m.month}>
+                  <span>{new Date(y, mo - 1, 1).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })} <small className="muted">({m.count})</small></span>
+                  <b>{kg(m.avg)}</b>
+                  <small className={prev ? tone(m.avg - prev.avg, 'down', 1) : ''}>{prev ? change(m.avg - prev.avg) : ''}</small>
+                </li>
+              )
+            })}
+          </ul>
 
           <h3 className="weight-h">Weigh-ins</h3>
           <ul className="weight-list">

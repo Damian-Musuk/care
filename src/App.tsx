@@ -565,7 +565,8 @@ export default function App() {
         <ul className="legend" aria-label="What the emojis mean">
           {ACTIVITIES.map((a) => (
             <li key={a.id} className={(a.id === 'weight' ? weightAvg : periodCounts[a.id]) ? '' : 'is-zero'}>
-              <span aria-hidden>{a.emoji}</span>{' '}
+              {/* No emoji when there's nothing to count in the period on screen. */}
+              {(a.id === 'weight' ? weightAvg : periodCounts[a.id]) ? <><span aria-hidden>{a.emoji}</span>{' '}</> : null}
               {a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.label}</a>
                 : a.popup ? <button type="button" className="legend-link" onClick={() => setPopup(a.popup!)}>{a.label}</button>
                 : a.label}{' '}

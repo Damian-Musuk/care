@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { RECIPES } from './ketoRecipes'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 type Level = 'yes' | 'some' | 'no'
@@ -11,16 +12,20 @@ const no = (emoji: string, name: string): Food => ({ emoji, name, level: 'no' })
 /** Green and orange foods are always shown. */
 const ALLOWED: Food[] = [
   yes('🥑', 'Avocado'), yes('🥩', 'Red meat'), yes('🍗', 'Chicken'), yes('🥓', 'Bacon'),
-  yes('🥚', 'Eggs'), yes('🐟', 'Fish'), yes('🦐', 'Prawns'), yes('🦀', 'Shellfish'),
-  yes('🦪', 'Oysters'), yes('🧀', 'Cheese'), yes('🧈', 'Butter & cream'), yes('🥦', 'Broccoli'),
-  yes('🥬', 'Leafy greens'), yes('🥒', 'Cucumber'), yes('🫒', 'Olives & olive oil'), yes('🍄', 'Mushrooms'),
+  yes('🥚', 'Eggs'), yes('🐟', 'Fish'), yes('🧀', 'Cheese'), yes('🧈', 'Butter & cream'), yes('🥦', 'Broccoli'),
+  yes('🥬', 'Leafy greens'), yes('🫒', 'Olives & olive oil'), yes('🍄', 'Mushrooms'),
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
   yes('🍋', 'Lemon & lime'), yes('☕', 'Black coffee & tea'), yes('💧', 'Water'),
+  // Nuts: lowest in carbs first. A handful (about 30 g) a day.
+  yes('🌰', 'Macadamias'), yes('🌰', 'Pecans'), yes('🌰', 'Brazil nuts'), yes('🌰', 'Walnuts'),
+  yes('🌰', 'Hazelnuts'), yes('🌰', 'Almonds'),
+  // Berries: a small handful.
+  yes('🍓', 'Raspberries'), yes('🍓', 'Blackberries'), yes('🍓', 'Strawberries'),
 ]
 const MODERATION: Food[] = [
-  some('🥜', 'Nuts'), some('🫐', 'Berries'), some('🍅', 'Tomato'), some('🧅', 'Onion & garlic'),
-  some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'), some('🥛', 'Milk'), some('🍷', 'Dry wine & spirits'),
-  some('🌭', 'Sausages'), some('🥝', 'Kiwi fruit'),
+  some('🥜', 'Peanuts'), some('🌰', 'Pistachios'), some('🫐', 'Blueberries'), some('🍅', 'Tomato'),
+  some('🧅', 'Onion & garlic'), some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'), some('🥛', 'Milk'),
+  some('🍷', 'Dry wine & spirits'), some('🌭', 'Sausages'),
 ]
 /** Red foods fill the leftover squares, most familiar first. */
 const NOT_ALLOWED: Food[] = [
@@ -32,7 +37,7 @@ const NOT_ALLOWED: Food[] = [
   no('🥣', 'Cereal & oats'), no('🍯', 'Honey & sugar'), no('🌽', 'Corn'), no('🍠', 'Sweet potato'),
   no('🥞', 'Pancakes & waffles'), no('🍜', 'Noodles'), no('🥧', 'Pies'), no('🍍', 'Pineapple'),
   no('🥭', 'Mango'), no('🍉', 'Melons'), no('🫘', 'Beans & lentils'), no('🍿', 'Popcorn'),
-  no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
+  no('🌰', 'Cashews'), no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
   no('🍑', 'Stone fruit'), no('🍮', 'Custard & desserts'), no('🧋', 'Bubble tea'), no('🍹', 'Cocktails'),
   no('🍤', 'Battered food'), no('🍙', 'Rice crackers'), no('🥖', 'Baguette'), no('🫓', 'Flatbread'),
 ]
@@ -56,6 +61,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const [sort, setSort] = useState<'az' | 'colour'>('colour')
+  const [tab, setTab] = useState<'foods' | 'recipes'>('foods')
   const [size, setSize] = useState({ w: 0, h: 0 })
 
   useEffect(() => {
@@ -85,17 +91,36 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
     <dialog ref={ref} className="keto" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Keto foods">
       <header className="keto-head">
         <h2><span aria-hidden>🥑</span> Keto</h2>
-        <div className="keto-key" aria-hidden>
-          <i className="k-yes" /> Yes <i className="k-some" /> Moderation <i className="k-no" /> No
+        <div className="keto-sort keto-tabs" role="group" aria-label="Show">
+          <button className={tab === 'foods' ? 'is-on' : ''} aria-pressed={tab === 'foods'} onClick={() => setTab('foods')}>Foods</button>
+          <button className={tab === 'recipes' ? 'is-on' : ''} aria-pressed={tab === 'recipes'} onClick={() => setTab('recipes')}>Recipes</button>
         </div>
-        <div className="keto-sort" role="group" aria-label="Sort">
-          <button className={sort === 'az' ? 'is-on' : ''} onClick={() => setSort('az')}>A→Z</button>
-          <button className={sort === 'colour' ? 'is-on' : ''} onClick={() => setSort('colour')}>Colour</button>
-        </div>
+        {tab === 'foods' && <>
+          <div className="keto-key" aria-hidden>
+            <i className="k-yes" /> Yes <i className="k-some" /> Moderation <i className="k-no" /> No
+          </div>
+          <div className="keto-sort" role="group" aria-label="Sort">
+            <button className={sort === 'az' ? 'is-on' : ''} onClick={() => setSort('az')}>A→Z</button>
+            <button className={sort === 'colour' ? 'is-on' : ''} onClick={() => setSort('colour')}>Colour</button>
+          </div>
+        </>}
         <button className="icon-btn keto-close" onClick={onClose} aria-label="Close"><X size={24} /></button>
       </header>
+      {tab === 'recipes' && (
+        <div className="keto-recipes">
+          {RECIPES.map((r) => (
+            <article key={r.name} className="recipe">
+              <h3><span aria-hidden>{r.emoji}</span> {r.name}</h3>
+              <p className="recipe-meta">{r.when} · {r.time} · serves {r.serves} · protein {r.protein}</p>
+              <ul>{r.ingredients.map((x) => <li key={x}>{x}</li>)}</ul>
+              <ol>{r.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+            </article>
+          ))}
+        </div>
+      )}
       <div
         ref={gridRef}
+        hidden={tab !== 'foods'}
         className="keto-grid"
         style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}
       >
