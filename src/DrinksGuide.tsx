@@ -1,6 +1,8 @@
 import { CloseButton } from './CloseButton'
 import { Heart } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Day } from './types'
+import { todayKey } from './dates'
 
 type Base = 'Whisky' | 'Gin' | 'Vodka' | 'Rum' | 'Tequila' | 'Other'
 interface Drink { name: string; emoji: string; base: Base; keto: boolean; recipe: string; method: string }
@@ -68,16 +70,122 @@ const DRINKS: Drink[] = [
 const BASES: Base[] = ['Whisky', 'Gin', 'Vodka', 'Rum', 'Tequila', 'Other']
 const FAV_KEY = 'care.drinkFavourites'
 
+const ARTICLE = 'https://www.jw.org/en/library/series/more-topics/alcohol-consumption-control-drinking/'
+
+const TIPS: { emoji: string; title: string; text: string }[] = [
+  { emoji: '📅', title: 'Plan ahead', text: 'Decide which days you\'ll drink and set a limit. Keep at least two alcohol-free days a week.' },
+  { emoji: '🥃', title: 'Know a standard drink', text: 'Learn standard drink sizes, and keep nice non-alcoholic drinks on hand.' },
+  { emoji: '✋', title: 'Have your "no" ready', text: 'A polite, firm way to say no when you\'ve had enough.' },
+  { emoji: '📝', title: 'Remember why', text: 'List your reasons for staying in control: sleep, health, money and family.' },
+  { emoji: '🙏', title: 'Get support', text: 'Prayer, the Bible, or a professional if you need it.' },
+]
+
+const WEEKS = 8
+const DAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** Drinks in one alcohol entry: a number at the start of its title ("3", "2 wines"), otherwise 1. */
+function drinksIn(title?: string): number {
+  const n = Number(/^\s*(\d+)/.exec(title ?? '')?.[1])
+  return n > 0 ? n : 1
+}
+
+type Level = 'green' | 'amber' | 'red'
+const level = (n: number): Level => (n <= 2 ? 'green' : n <= 4 ? 'amber' : 'red')
+
+interface Week { start: string; label: string; days: number[]; total: number; current: boolean }
+
+/** The last few Monday-to-Sunday weeks, newest first, with drinks per day from the Alcohol entries.
+ * Weeks from before the journal started are left out, so they don't show as alcohol-free. */
+function recentWeeks(days: Record<string, Day>): Week[] {
+  const [y, m, d] = todayKey().split('-').map(Number)
+  const today = new Date(Date.UTC(y, m - 1, d))
+  const monday = new Date(today)
+  monday.setUTCDate(today.getUTCDate() - ((today.getUTCDay() + 6) % 7))
+  const key = (t: Date) => t.toISOString().slice(0, 10)
+  const first = Object.keys(days).sort()[0]
+  const weeks: Week[] = []
+  for (let w = 0; w < WEEKS; w++) {
+    const start = new Date(monday)
+    start.setUTCDate(monday.getUTCDate() - 7 * w)
+    const end = new Date(start)
+    end.setUTCDate(start.getUTCDate() + 6)
+    if (w > 0 && (!first || key(end) < first)) break
+    const perDay: number[] = []
+    for (let i = 0; i < 7; i++) {
+      const t = new Date(start)
+      t.setUTCDate(start.getUTCDate() + i)
+      perDay.push((days[key(t)]?.entries ?? []).filter((e) => e.activity === 'alcohol').reduce((s, e) => s + drinksIn(e.title), 0))
+    }
+    const sameMonth = start.getUTCMonth() === end.getUTCMonth()
+    const label = `${start.getUTCDate()}${sameMonth ? '' : ` ${MON[start.getUTCMonth()]}`}–${end.getUTCDate()} ${MON[end.getUTCMonth()]}`
+    weeks.push({ start: key(start), label, days: perDay, total: perDay.reduce((a, b) => a + b, 0), current: w === 0 })
+  }
+  return weeks
+}
+
+function Guidelines({ days }: { days: Record<string, Day> }) {
+  const weeks = useMemo(() => recentWeeks(days), [days])
+  return (
+    <div className="dg">
+      <section className="dg-intro">
+        <p>
+          Moderate drinking is fine, but too much can cloud judgement, harm your health and strain relationships.
+          Even one or two is too many when driving, pregnant, on some medications, or if you find it hard to stop.
+        </p>
+        <p className="dg-warn">
+          <b>Warning signs:</b> needing a drink to relax, drinking more or stronger, hiding it, and failing to cut back.
+        </p>
+      </section>
+
+      <ol className="dg-tips">
+        {TIPS.map((t, i) => (
+          <li key={t.title}>
+            <span className="dg-emoji" aria-hidden>{t.emoji}</span>
+            <div><h3>{i + 1}. {t.title}</h3><p>{t.text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p className="dg-link"><a href={ARTICLE} target="_blank" rel="noopener noreferrer">Read the full article on jw.org ↗</a></p>
+
+      <section className="dg-weeks" aria-label="Recent weeks">
+        <h3>Recent weeks</h3>
+        <p className="dg-key">
+          <span className="dg-pill l-green">0–2</span><span className="dg-pill l-amber">3–4</span><span className="dg-pill l-red">5+</span>
+          <span>drinks a week</span>
+        </p>
+        <ul>
+          {weeks.map((w) => {
+            const l = level(w.total)
+            return (
+              <li key={w.start} className={`dg-week l-${l}`}>
+                <span className="dg-wlabel">{w.current ? 'This week' : w.label}</span>
+                <span className="dg-days" aria-hidden>
+                  {w.days.map((n, i) => (
+                    <span key={i} className={n ? 'is-drink' : ''} title={n ? `${n}` : undefined}>{n ? (n > 1 ? n : '🍷') : DAY_LETTERS[i]}</span>
+                  ))}
+                </span>
+                <span className="dg-total">{w.total} {w.total === 1 ? 'drink' : 'drinks'}</span>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="dg-note">Each Alcohol entry counts as one drink. Start its title with a number, like "3", to count more.</p>
+      </section>
+    </div>
+  )
+}
+
 function loadFavs(): Set<string> {
   try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) ?? '[]') as string[]) } catch { return new Set() }
 }
 
-export function DrinksGuide({ onClose }: { onClose: () => void }) {
+export function DrinksGuide({ days, onClose }: { days: Record<string, Day>; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [ketoOnly, setKetoOnly] = useState(false)
   const [favOnly, setFavOnly] = useState(false)
   const [base, setBase] = useState<Base | 'All'>('All')
-  const [sort, setSort] = useState<'az' | 'spirit'>('spirit')
+  const [sort, setSort] = useState<'guide' | 'az' | 'spirit'>('guide')
   const [favs, setFavs] = useState(loadFavs)
 
   useEffect(() => {
@@ -103,13 +211,15 @@ export function DrinksGuide({ onClose }: { onClose: () => void }) {
     <dialog ref={ref} className="fullpop dr" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Drinks">
       <header className="keto-head sd-head">
         <h2><span aria-hidden>🍸</span> Drinks</h2>
-        <div className="keto-sort dr-sort" role="group" aria-label="Sort">
-          <button className={sort === 'az' ? 'is-on' : ''} onClick={() => setSort('az')}>A→Z</button>
-          <button className={sort === 'spirit' ? 'is-on' : ''} onClick={() => setSort('spirit')}>Spirit</button>
+        <div className="keto-sort dr-sort" role="group" aria-label="View">
+          <button className={sort === 'guide' ? 'is-on' : ''} aria-pressed={sort === 'guide'} onClick={() => setSort('guide')}>Guidelines</button>
+          <button className={sort === 'az' ? 'is-on' : ''} aria-pressed={sort === 'az'} onClick={() => setSort('az')}>A→Z</button>
+          <button className={sort === 'spirit' ? 'is-on' : ''} aria-pressed={sort === 'spirit'} onClick={() => setSort('spirit')}>Spirit</button>
         </div>
         <CloseButton onClick={onClose} className="keto-close" />
       </header>
 
+      {sort === 'guide' ? <div className="dr-body"><Guidelines days={days} /></div> : <>
       <div className="dr-filters">
         <button className={`dr-chip dr-keto ${ketoOnly ? 'is-on' : ''}`} onClick={() => setKetoOnly(!ketoOnly)} aria-pressed={ketoOnly}>
           <span aria-hidden>🥑</span> Keto only
@@ -156,6 +266,7 @@ export function DrinksGuide({ onClose }: { onClose: () => void }) {
           </ul>
         )}
       </div>
+      </>}
     </dialog>
   )
 }
