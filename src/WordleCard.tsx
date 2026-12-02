@@ -1,19 +1,17 @@
-import { ExternalLink, EyeOff, Pencil } from 'lucide-react'
+import { EyeOff, Pencil } from 'lucide-react'
 import { useState } from 'react'
-import type { Photo, WordleDay } from './types'
-import { ARCHIVE_URL, parseGuesses, score, wordleNumber } from './wordle'
+import type { WordleDay } from './types'
+import { parseGuesses, score, wordleNumber } from './wordle'
 
-export function WordleCard({ info, editing, busy, startEditing, photoUrl, onSave, onHideScreenshot, onOpenPhoto }: {
+export function WordleCard({ info, editing, busy, startEditing, onSave, onHide }: {
   info: WordleDay
   editing: boolean
   busy: boolean
   /** Open straight into typing guesses (for a day with no Wordle yet). */
   startEditing?: boolean
-  photoUrl: (path: string) => string
-  /** null clears typed guesses (back to the screenshot's). */
+  /** null clears typed guesses (back to the ones read off the screenshot). */
   onSave: (guesses: string[] | null) => Promise<boolean>
-  onHideScreenshot: () => void
-  onOpenPhoto: (photos: Photo[], index: number) => void
+  onHide: () => void
 }) {
   const [draft, setDraft] = useState<string | null>(startEditing ? info.guesses.join('\n') : null)
   const [problem, setProblem] = useState('')
@@ -43,7 +41,7 @@ export function WordleCard({ info, editing, busy, startEditing, photoUrl, onSave
           {editing && draft === null && (
             <div className="entry-actions">
               <button className="icon-btn" title="Type the guesses" aria-label="Type the guesses" onClick={() => setDraft(guesses.join('\n'))} disabled={busy}><Pencil size={17} /></button>
-              {info.guid && <button className="icon-btn" title="Hide the screenshot" aria-label="Hide the screenshot" onClick={onHideScreenshot} disabled={busy}><EyeOff size={17} /></button>}
+              {info.guid && <button className="icon-btn" title="Hide this Wordle" aria-label="Hide this Wordle" onClick={onHide} disabled={busy}><EyeOff size={17} /></button>}
             </div>
           )}
         </div>
@@ -72,12 +70,6 @@ export function WordleCard({ info, editing, busy, startEditing, photoUrl, onSave
                 {!answer ? 'Answer not out yet.' : solved ? (guesses.length === 1 ? 'First go!' : `Got it in ${guesses.length}.`) : 'Not this time.'}
               </div>
             )}
-            {info.screenshot && (
-              <button className="wordle-shot" onClick={() => onOpenPhoto([info.screenshot!], 0)} aria-label="See the screenshot">
-                <img src={photoUrl(info.screenshot.thumb ?? info.screenshot.src)} alt="" loading="lazy" />
-              </button>
-            )}
-            <a className="text-btn" href={ARCHIVE_URL} target="_blank" rel="noreferrer">WordFinder archive <ExternalLink size={13} /></a>
           </div>
         </div>
 
@@ -99,7 +91,7 @@ export function WordleCard({ info, editing, busy, startEditing, photoUrl, onSave
             {problem && <p className="error">{problem}</p>}
             {!info.answer && <p className="muted">The answer gets checked against WordFinder once it's published.</p>}
             <div className="row-end">
-              {info.typed && <button className="btn" onClick={() => onSave(null).then((ok) => ok && setDraft(null))} disabled={busy}>{info.screenshot ? 'Use screenshot' : 'Remove'}</button>}
+              {info.typed && <button className="btn" onClick={() => onSave(null).then((ok) => ok && setDraft(null))} disabled={busy}>{info.guid ? 'Use screenshot' : 'Remove'}</button>}
               <button className="btn" onClick={() => { setDraft(null); setProblem('') }}>Cancel</button>
               <button className="btn btn-primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
             </div>

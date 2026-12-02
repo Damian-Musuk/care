@@ -35,5 +35,3 @@ export function parseGuesses(text: string): { guesses: string[]; problem?: strin
   if (guesses.length > 6) return { guesses, problem: 'Wordle only has six rows.' }
   return { guesses }
 }
-
-export const ARCHIVE_URL = 'https://wordfinder.yourdictionary.com/wordle/answers/'

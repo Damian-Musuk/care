@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Copies new screenshots from Damian's shared iCloud Wordle album into the journal.
+ * Fetches new screenshots from Damian's shared iCloud Wordle album so their guesses can be read.
  * Run by .github/workflows/wordle.yml every few hours; can also be run by hand: npm run import-wordle
  *
- * Writes:  public/wordle/<date>-<id>.jpg   and   public/data/wordle.json
+ * Writes:  .cache/wordle/<date>-<id>.jpg   and   public/data/wordle.json
  * Each photo lands on the day it was taken, in Perth time.
+ * The screenshots aren't kept in git: the originals stay in the iCloud album, and the journal only needs
+ * the guesses that scripts/read-wordle.py reads off them (stored as text in wordle.json).
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -16,7 +18,8 @@ const TIME_ZONE = 'Australia/Perth'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dataPath = join(root, 'public/data/wordle.json')
-const imageDir = join(root, 'public/wordle')
+const cacheDir = join(root, '.cache')
+const imageDir = join(cacheDir, 'wordle')
 
 const FALLBACK_HOST = 'p23-sharedstreams.icloud.com'
 const BASE62 ='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
@@ -97,7 +100,7 @@ async function main() {
       const date = perthDate(photo.dateCreated ?? photo.batchDateCreated)
       const id = photo.photoGuid.replace(/[^A-Za-z0-9]/g, '').slice(0, 10).toLowerCase()
       const file = `wordle/${date}-${id}.jpg`
-      await writeFile(join(root, 'public', file), Buffer.from(await res.arrayBuffer()))
+      await writeFile(join(cacheDir, file), Buffer.from(await res.arrayBuffer()))
       data.photos[photo.photoGuid] = { date, file, ...(photo.caption?.trim() && { caption: photo.caption.trim() }) }
       added++
       console.log(`  + ${file}`)

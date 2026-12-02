@@ -34,8 +34,7 @@ export interface WordleDay {
   answer?: string
   /** The guesses were typed in, rather than read off the screenshot. */
   typed: boolean
-  screenshot?: Photo
-  /** Album photo id, so the screenshot can be hidden. */
+  /** Album photo id, so this Wordle can be hidden. */
   guid?: string
 }
 
