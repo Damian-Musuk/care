@@ -579,7 +579,7 @@ export default function App() {
         </ul>
         {popup === 'keto' && <KetoGrid onClose={() => setPopup(null)} />}
         {popup === 'sourdough' && <SourdoughGuide onClose={() => setPopup(null)} />}
-        {popup === 'drinks' && <DrinksGuide onClose={() => setPopup(null)} />}
+        {popup === 'drinks' && <DrinksGuide days={journal.days} onClose={() => setPopup(null)} />}
         {popup === 'weight' && <WeightStats readings={weights} prefix={weightPrefix} periodName={periodName} onClose={() => setPopup(null)} />}
 
         {editing && (
