@@ -1,8 +1,8 @@
 import { CloseButton } from './CloseButton'
 import { KetoRecipes } from './KetoRecipes'
+import { DRINK_TIP, KETO_DRINKS, type Level } from './ketoDrinks'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-type Level = 'yes' | 'some' | 'no'
 interface Food { emoji: string; name: string; level: Level }
 
 const yes = (emoji: string, name: string): Food => ({ emoji, name, level: 'yes' })
@@ -15,10 +15,7 @@ const ALLOWED: Food[] = [
   yes('🥚', 'Eggs'), yes('🐟', 'Fish'), yes('🧀', 'Cheese'), yes('🧈', 'Butter & cream'), yes('🥦', 'Broccoli'),
   yes('🥬', 'Leafy greens'), yes('🫒', 'Olives & olive oil'), yes('🍄', 'Mushrooms'),
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
-  yes('🍋', 'Lemon & lime'), yes('☕', 'Black coffee & tea'), yes('💧', 'Water'),
-  yes('🫧', 'Soda & sparkling water'), yes('🥤', 'Zero-sugar soft drinks'),
-  yes('🍯', 'Monk fruit, stevia & sugar-free syrups'),
-  yes('🥃', 'Spirits'), yes('🍷', 'Pinot Noir, Merlot & Cab Sav'),
+  yes('🍋', 'Lemon & lime'), yes('🍯', 'Monk fruit, stevia & sugar-free syrups'),
   // Nuts: a handful (about 30 g) a day.
   yes('🌰', 'Almonds, walnuts & Brazil nuts'),
   // Berries: a small handful.
@@ -26,24 +23,22 @@ const ALLOWED: Food[] = [
 ]
 const MODERATION: Food[] = [
   some('🥜', 'Peanuts & pistachios'), some('🫐', 'Blueberries'), some('🍅', 'Tomato'),
-  some('🧅', 'Onion & garlic'), some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'), some('🥛', 'Milk'),
-  some('🌭', 'Sausages'),
-  some('🍯', 'Xylitol, Splenda & maltitol'),
-  some('🥂', 'Kombucha'), some('🍷', 'Shiraz, Malbec & Zinfandel'), some('🍷', 'Chardonnay, Sauv Blanc & rosé'),
+  some('🧅', 'Onion & garlic'), some('🥕', 'Carrot'), some('🍫', 'Dark chocolate'),
+  some('🌭', 'Sausages'), some('🍯', 'Xylitol, Splenda & maltitol'),
 ]
-/** Red foods fill the leftover squares, most familiar first. */
+/** Red foods fill the leftover squares, most familiar first. Drinks live on the Drinks tab (ketoDrinks.ts). */
 const NOT_ALLOWED: Food[] = [
-  no('🍞', 'Bread'), no('🌰', 'Cashews'), no('🍾', 'Moscato, Port & sweet wines'),
+  no('🍞', 'Bread'), no('🌰', 'Cashews'),
   no('🍯', 'Honey, sugar, maple syrup & agave'), no('🍝', 'Pasta'), no('🍚', 'Rice'), no('🥔', 'Potato'),
-  no('🍌', 'Banana'), no('🍰', 'Cakes'), no('🍺', 'Beer'), no('🥤', 'Sugary soft drinks'),
+  no('🍌', 'Banana'), no('🍰', 'Cakes'),
   no('🍕', 'Pizza'), no('🍟', 'Chips'), no('🍎', 'Apples & pears'), no('🍬', 'Lollies'),
-  no('🍩', 'Doughnuts'), no('🍪', 'Biscuits'), no('🍦', 'Ice cream'), no('🧃', 'Juice'),
+  no('🍩', 'Doughnuts'), no('🍪', 'Biscuits'), no('🍦', 'Ice cream'),
   no('🥐', 'Pastries'), no('🍔', 'Burgers'), no('🍇', 'Grapes'), no('🍊', 'Oranges'),
   no('🥣', 'Cereal & oats'), no('🌽', 'Corn'), no('🍠', 'Sweet potato'),
   no('🥞', 'Pancakes & waffles'), no('🍜', 'Noodles'), no('🥧', 'Pies'), no('🍍', 'Pineapple'),
   no('🥭', 'Mango'), no('🍉', 'Melons'), no('🫘', 'Beans & lentils'), no('🍿', 'Popcorn'),
   no('🌮', 'Tacos & wraps'), no('🥨', 'Pretzels & crackers'), no('🍣', 'Sushi'), no('🥟', 'Dumplings'),
-  no('🍑', 'Stone fruit'), no('🍮', 'Custard & desserts'), no('🧋', 'Bubble tea'), no('🍹', 'Cocktails'),
+  no('🍑', 'Stone fruit'), no('🍮', 'Custard & desserts'),
   no('🍤', 'Battered food'), no('🍙', 'Rice crackers'), no('🥖', 'Baguette'), no('🫓', 'Flatbread'),
 ]
 
@@ -66,7 +61,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const [sort, setSort] = useState<'az' | 'colour'>('colour')
-  const [tab, setTab] = useState<'foods' | 'recipes'>('foods')
+  const [tab, setTab] = useState<'foods' | 'drinks' | 'recipes'>('foods')
   const [size, setSize] = useState({ w: 0, h: 0 })
 
   useEffect(() => {
@@ -91,16 +86,19 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
     return list.sort((a, b) =>
       (sort === 'colour' ? ORDER[a.level] - ORDER[b.level] : 0) || a.name.localeCompare(b.name))
   }, [cols, rows, sort, size.w])
+  const drinks = useMemo(() => [...KETO_DRINKS].sort((a, b) =>
+    (sort === 'colour' ? ORDER[a.level] - ORDER[b.level] : 0) || a.name.localeCompare(b.name)), [sort])
 
   return (
-    <dialog ref={ref} className="keto" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Keto foods">
+    <dialog ref={ref} className="keto" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Keto">
       <header className="keto-head">
         <h2><span aria-hidden>🥑</span> Keto</h2>
         <div className="keto-sort keto-tabs" role="group" aria-label="Show">
           <button className={tab === 'foods' ? 'is-on' : ''} aria-pressed={tab === 'foods'} onClick={() => setTab('foods')}>Foods</button>
+          <button className={tab === 'drinks' ? 'is-on' : ''} aria-pressed={tab === 'drinks'} onClick={() => setTab('drinks')}>Drinks</button>
           <button className={tab === 'recipes' ? 'is-on' : ''} aria-pressed={tab === 'recipes'} onClick={() => setTab('recipes')}>Recipes</button>
         </div>
-        {tab === 'foods' && <>
+        {tab !== 'recipes' && <>
           <div className="keto-key" aria-hidden>
             <i className="k-yes" /> Yes <i className="k-some" /> Moderation <i className="k-no" /> No
           </div>
@@ -112,6 +110,22 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
         <CloseButton onClick={onClose} className="keto-close" />
       </header>
       {tab === 'recipes' && <KetoRecipes />}
+      {tab === 'drinks' && (
+        <div className="kd-body">
+          <p className="kd-tip"><span aria-hidden>🍽️</span> {DRINK_TIP}</p>
+          <ul className="kd-grid">
+            {drinks.map((x) => (
+              <li key={x.name} className={`kd-cell k-${x.level}`}>
+                <span className="kd-emoji" aria-hidden>{x.emoji}</span>
+                <div>
+                  <h3>{x.name}</h3>
+                  <p>{x.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div
         ref={gridRef}
         hidden={tab !== 'foods'}
