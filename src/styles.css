@@ -356,6 +356,7 @@ textarea { resize: vertical; }
   display: flex; flex-direction: column; overflow: hidden;
 }
 .keto:not([open]), .fullpop:not([open]) { display: none; }
+.fullpop:focus { outline: none; }
 .keto::backdrop, .fullpop::backdrop { background: var(--bg); }
 .keto-head {
   flex: none; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
