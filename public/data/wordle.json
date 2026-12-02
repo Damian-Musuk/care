@@ -6917,7 +6917,15 @@
     },
     "BD8202D8-5C10-4223-803C-F303D9B31BA9": {
       "date": "2024-06-01",
-      "file": "wordle/2024-06-01-bd8202d85c.jpg"
+      "file": "wordle/2024-06-01-bd8202d85c.jpg",
+      "guesses": [
+        "GUMMY",
+        "FIEND",
+        "TONIC",
+        "BRAIN",
+        "BASIN"
+      ],
+      "answer": "BASIN"
     },
     "C9C6777D-3C55-4365-BC53-7B507425EE44": {
       "date": "2024-06-02",
@@ -9188,7 +9196,13 @@
     },
     "64006981-B004-46ED-BA79-D473A416E22E": {
       "date": "2025-01-25",
-      "file": "wordle/2025-01-25-64006981b0.jpg"
+      "file": "wordle/2025-01-25-64006981b0.jpg",
+      "guesses": [
+        "CREPE",
+        "CRIMP",
+        "CRISP"
+      ],
+      "answer": "CRISP"
     },
     "66F0E706-17C2-43A9-B924-383848C92B30": {
       "date": "2025-01-26",
@@ -9366,7 +9380,13 @@
     },
     "A5D4BE67-3BB6-4EB6-95F2-5596A2034E85": {
       "date": "2025-02-12",
-      "file": "wordle/2025-02-12-a5d4be673b.jpg"
+      "file": "wordle/2025-02-12-a5d4be673b.jpg",
+      "guesses": [
+        "SCORE",
+        "TRAIN",
+        "RAPID"
+      ],
+      "answer": "RAPID"
     },
     "1DAA71B8-F408-4CCF-B4CD-4061A421A7B5": {
       "date": "2025-02-13",
@@ -12229,7 +12249,13 @@
     },
     "5ABEB565-93B1-4A2E-83F9-B3CA6D0610EF": {
       "date": "2025-12-19",
-      "file": "wordle/2025-12-19-5abeb56593.jpg"
+      "file": "wordle/2025-12-19-5abeb56593.jpg",
+      "guesses": [
+        "RUGBY",
+        "YEARS",
+        "MYRRH"
+      ],
+      "answer": "MYRRH"
     },
     "4EEC5212-B4D8-45A3-BD58-4831859EBABE": {
       "date": "2025-12-21",

@@ -248,20 +248,19 @@ export default function App() {
   const photoUrl = useCallback((path: string) =>
     editing ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/${path}` : `/${path}`, [editing])
 
-  // One Wordle per day: typed guesses win, then a screenshot that was read, then any screenshot.
+  // One Wordle per day: typed guesses win, then guesses read off a screenshot.
   const wordleByDate = useMemo(() => {
     const hidden = new Set(wordle.hidden ?? [])
     const byDate = new Map<string, WordleDay>()
     for (const [guid, w] of Object.entries(wordle.photos)) {
       if (hidden.has(guid)) continue
-      const existing = byDate.get(w.date)
-      if (existing && (existing.guesses.length || !w.guesses)) continue
-      byDate.set(w.date, { date: w.date, guesses: w.guesses ?? [], answer: w.answer, typed: false, screenshot: { src: w.file }, guid })
+      if (!w.guesses?.length || byDate.has(w.date)) continue
+      byDate.set(w.date, { date: w.date, guesses: w.guesses, answer: w.answer, typed: false, guid })
     }
     for (const [date, day] of Object.entries(journal.days)) {
       if (!day.wordle?.length) continue
       const shot = byDate.get(date)
-      byDate.set(date, { date, guesses: day.wordle, typed: true, screenshot: shot?.screenshot, guid: shot?.guid })
+      byDate.set(date, { date, guesses: day.wordle, typed: true, guid: shot?.guid })
     }
     const map = new Map<string, Entry>()
     for (const [date, info] of byDate) {
@@ -378,7 +377,7 @@ export default function App() {
 
   function hideWordle(date: string, entry: Entry) {
     const guid = entry.wordle?.guid
-    if (!guid || !confirm('Hide this Wordle screenshot from the journal?')) return
+    if (!guid || !confirm('Hide this Wordle from the journal?')) return
     run({
       message: `${date}: hide a Wordle`,
       wordle: (w) => ({ ...w, hidden: [...new Set([...(w.hidden ?? []), guid])] }),

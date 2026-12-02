@@ -9,6 +9,8 @@ saved (as "guesses" and "answer"), so a misread letter never shows up in the jou
 
 Needs: pip install pillow numpy. Tesseract (apt install tesseract-ocr) is only a fallback
 when scripts/wordle-letters.npz, the letter shapes learned from earlier screenshots, is missing.
+Screenshots are read from .cache/, where scripts/import-wordle.mjs saves them; they aren't kept in git,
+so --all and --build-templates only cover screenshots downloaded in this checkout.
 Usage: python3 scripts/read-wordle.py [--all] [--limit N]
 """
 import json
@@ -27,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / 'scripts/wordle-letters.npz'
 GLYPH = (40, 32)  # height, width of a normalised letter
 DATA = ROOT / 'public/data/wordle.json'
+SHOTS = ROOT / '.cache'  # where import-wordle.mjs saves screenshots
 ANSWERS = ROOT / 'public/data/wordle-answers.json'
 FIRST_WORDLE = date(2021, 6, 19)  # Wordle #0
 
@@ -218,10 +221,10 @@ def build_templates(data):
     """Averages the letters from screenshots that passed the check into one template per letter."""
     sums, counts = {}, Counter()
     for photo in data['photos'].values():
-        if 'guesses' not in photo:
+        if 'guesses' not in photo or not (SHOTS / photo['file']).exists():
             continue
         read_screenshot.glyphs = []
-        result, _ = read_screenshot(ROOT / 'public' / photo['file'], photo.get('answer'))
+        result, _ = read_screenshot(SHOTS / photo['file'], photo.get('answer'))
         for word, gl in read_screenshot.glyphs:
             for ch, g in zip(word, gl):
                 if g is not None and ch.isalpha() and counts[ch] < 40:
@@ -241,12 +244,13 @@ def main():
     data = json.loads(DATA.read_text())
     answers = json.loads(ANSWERS.read_text()) if ANSWERS.exists() else {}
 
-    todo = [(g, p) for g, p in data['photos'].items() if redo or 'guesses' not in p]
+    todo = [(g, p) for g, p in data['photos'].items()
+            if (redo or 'guesses' not in p) and (SHOTS / p['file']).exists()]
     if limit:
         todo = todo[:limit]
     ok = failed = 0
     for guid, photo in todo:
-        result, why = read_screenshot(ROOT / 'public' / photo['file'], answers.get(photo['date']))
+        result, why = read_screenshot(SHOTS / photo['file'], answers.get(photo['date']))
         if result:
             photo.update(result)
             ok += 1
@@ -254,7 +258,7 @@ def main():
             failed += 1
             print(f"  {photo['date']} {photo['file']}: {why}")
     DATA.write_text(json.dumps(data, indent=2) + '\n')
-    print(f'Read {ok} Wordle grid(s); {failed} left as pictures.')
+    print(f'Read {ok} Wordle grid(s); {failed} couldn\'t be read (type those guesses in the journal).')
 
 
 if __name__ == '__main__':

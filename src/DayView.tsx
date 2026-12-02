@@ -108,10 +108,8 @@ export function DayView({ date, note, entries, editing, busy, photoUrl, onClose,
             editing
             busy={busy}
             startEditing
-            photoUrl={photoUrl}
             onSave={async (g) => { const ok = g ? await onSaveWordle(g) : true; if (ok) setAddingWordle(false); return ok }}
-            onHideScreenshot={() => {}}
-            onOpenPhoto={onOpenPhoto}
+            onHide={() => {}}
           />
         )}
         {entries.map((entry) => {
@@ -123,10 +121,8 @@ export function DayView({ date, note, entries, editing, busy, photoUrl, onClose,
                 info={entry.wordle}
                 editing={editing}
                 busy={busy}
-                photoUrl={photoUrl}
                 onSave={onSaveWordle}
-                onHideScreenshot={() => onHideWordle(entry)}
-                onOpenPhoto={onOpenPhoto}
+                onHide={() => onHideWordle(entry)}
               />
             )
           }

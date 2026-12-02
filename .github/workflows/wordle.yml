@@ -1,7 +1,8 @@
 name: Import Wordle screenshots
 
-# Every three hours: copy new screenshots from the shared iCloud album, update the list of answers,
-# and read the letters off new screenshots so the journal can show them as a grid.
+# Every three hours: fetch new screenshots from the shared iCloud album, update the list of answers,
+# and read the letters off them so the journal can show them as a grid. Only the letters are saved;
+# the screenshots stay in the iCloud album.
 # Run it now from the Actions tab: Import Wordle screenshots > Run workflow.
 on:
   schedule:
@@ -43,14 +44,14 @@ jobs:
 
       - name: Save them
         run: |
-          git add public/wordle public/data/wordle.json public/data/wordle-answers.json
+          git add public/data/wordle.json public/data/wordle-answers.json
           if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
           fi
           git config user.name "Wordle importer"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update Wordle screenshots and answers"
+          git commit -m "Update Wordle guesses and answers"
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5

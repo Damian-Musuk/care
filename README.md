@@ -14,10 +14,10 @@ There's no server or database. Everything is files in this repo:
 | --- | --- |
 | `public/data/journal.json` | Every entry typed in on the site, by date |
 | `public/photos/YYYY/MM/` | Uploaded photos (resized to 1800px) and their thumbnails |
-| `public/data/wordle.json`, `public/wordle/` | Wordle screenshots copied from the shared iCloud album, with the guesses read off each one |
+| `public/data/wordle.json` | The guesses read off each Wordle screenshot in the shared iCloud album (the screenshots themselves stay in iCloud) |
 | `public/data/wordle-answers.json` | Every Wordle answer, from WordFinder |
 | `src/activities.ts` | The list of activities and their emojis. Add a line to add a new kind. |
-| `scripts/import-wordle.mjs` | Copies new screenshots from the iCloud album |
+| `scripts/import-wordle.mjs` | Fetches new screenshots from the iCloud album into `.cache/` (not committed) |
 | `scripts/wordle-answers.mjs` | Updates the answers from https://wordfinder.yourdictionary.com/wordle/answers/ |
 | `scripts/read-wordle.py`, `scripts/wordle-letters.npz` | Reads letters and colours off screenshots (matching learned letter shapes) and keeps only reads whose colours check out |
 | `.github/workflows/wordle.yml` | Runs the Wordle import every 3 hours |
