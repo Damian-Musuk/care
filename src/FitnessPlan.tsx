@@ -13,7 +13,7 @@ const TILES = [
   { big: '5 km', small: 'walk every morning, rings closed every day' },
   { big: '11:30–6', small: 'eating window, Sat to Thu' },
   { big: 'Friday', small: 'fast: water, black tea, coffee' },
-  { big: 'Mon–Fri', small: 'no alcohol' },
+  { big: '🍷 Alcohol', small: 'aim for no more than 2 drinks a week' },
 ]
 
 const DAY = [
@@ -35,10 +35,10 @@ const DAY = [
 /** Index 0 = Sunday, matching Date.getDay(). */
 const WEEK = [
   { day: 'Sun', emoji: '🍷', plan: 'Walk · easier workout · sourdough & alcohol allowed' },
-  { day: 'Mon', emoji: '🥑', plan: 'Walk · hard workout · keto · no alcohol' },
-  { day: 'Tue', emoji: '🥑', plan: 'Walk · easier workout · keto · no alcohol' },
-  { day: 'Wed', emoji: '🥑', plan: 'Walk · hard workout · keto · no alcohol' },
-  { day: 'Thu', emoji: '🥑', plan: 'Walk · easier workout · keto · no alcohol' },
+  { day: 'Mon', emoji: '🥑', plan: 'Walk · hard workout · keto' },
+  { day: 'Tue', emoji: '🥑', plan: 'Walk · easier workout · keto' },
+  { day: 'Wed', emoji: '🥑', plan: 'Walk · hard workout · keto' },
+  { day: 'Thu', emoji: '🥑', plan: 'Walk · easier workout · keto' },
   { day: 'Fri', emoji: '🥑', plan: 'Walk · hard workout · fasting (water, tea, coffee) · sourdough prep' },
   { day: 'Sat', emoji: '🍞🍷', plan: 'Walk · easier workout · fresh sourdough · alcohol allowed' },
 ]
