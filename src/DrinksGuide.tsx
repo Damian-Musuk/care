@@ -191,7 +191,8 @@ export function DrinksGuide({ days, onClose }: { days: Record<string, Day>; onCl
   useEffect(() => {
     const dialog = ref.current!
     if (!dialog.open) dialog.showModal()
-    dialog.querySelector<HTMLElement>('.keto-close')?.focus()
+    // Focus the popup itself, not a control: phones would pop the time picker or ring the close button.
+    dialog.focus()
     return () => dialog.close()
   }, [])
 
@@ -208,7 +209,7 @@ export function DrinksGuide({ days, onClose }: { days: Record<string, Day>; onCl
   [ketoOnly, favOnly, base, sort, favs])
 
   return (
-    <dialog ref={ref} className="fullpop dr" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Drinks">
+    <dialog ref={ref} tabIndex={-1} className="fullpop dr" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Drinks">
       <header className="keto-head sd-head">
         <h2><span aria-hidden>🍸</span> Drinks</h2>
         <div className="keto-sort dr-sort" role="group" aria-label="View">

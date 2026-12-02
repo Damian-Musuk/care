@@ -69,7 +69,8 @@ export function SourdoughGuide({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const dialog = ref.current!
     if (!dialog.open) dialog.showModal()
-    dialog.querySelector<HTMLElement>('.keto-close')?.focus() // not the time box, so phones don't pop a picker
+    // Focus the popup itself, not a control: phones would pop the time picker or ring the close button.
+    dialog.focus()
     return () => dialog.close()
   }, [])
 
@@ -78,7 +79,7 @@ export function SourdoughGuide({ onClose }: { onClose: () => void }) {
   start.setHours(hh || 0, mm || 0, 0, 0)
 
   return (
-    <dialog ref={ref} className="fullpop sd" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="How to make sourdough">
+    <dialog ref={ref} tabIndex={-1} className="fullpop sd" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="How to make sourdough">
       <header className="keto-head sd-head">
         <h2><span aria-hidden>🍞</span> Sourdough</h2>
         <label className="sd-start">
