@@ -34,13 +34,13 @@ const DAY = [
 
 /** Index 0 = Sunday, matching Date.getDay(). */
 const WEEK = [
-  { day: 'Sun', emoji: '🍷', plan: 'Walk · easier workout · sourdough & alcohol allowed' },
+  { day: 'Sun', emoji: '🍞', plan: 'Walk · easier workout · sourdough' },
   { day: 'Mon', emoji: '🥑', plan: 'Walk · hard workout · keto' },
   { day: 'Tue', emoji: '🥑', plan: 'Walk · easier workout · keto' },
   { day: 'Wed', emoji: '🥑', plan: 'Walk · hard workout · keto' },
   { day: 'Thu', emoji: '🥑', plan: 'Walk · easier workout · keto' },
   { day: 'Fri', emoji: '🥑', plan: 'Walk · hard workout · fasting (water, tea, coffee) · sourdough prep' },
-  { day: 'Sat', emoji: '🍞🍷', plan: 'Walk · easier workout · fresh sourdough · alcohol allowed' },
+  { day: 'Sat', emoji: '🍞', plan: 'Walk · easier workout · fresh sourdough' },
 ]
 
 /** Scale bands most body-composition scales use for visceral fat. */
