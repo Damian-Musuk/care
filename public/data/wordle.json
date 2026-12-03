@@ -15192,6 +15192,26 @@
         "SAUCE"
       ],
       "answer": "SAUCE"
+    },
+    "6CAE7C9C-0B63-4441-9460-20AE6092F657": {
+      "date": "2026-12-02",
+      "file": "wordle/2026-12-02-6cae7c9c0b.jpg",
+      "guesses": [
+        "SAUCE",
+        "BINGO",
+        "DORKY"
+      ],
+      "answer": "DORKY"
+    },
+    "23571B76-72C0-4A86-AE12-1BA02B02DD5B": {
+      "date": "2026-12-03",
+      "file": "wordle/2026-12-03-23571b7672.jpg",
+      "guesses": [
+        "DORKY",
+        "FRAUD",
+        "RADAR"
+      ],
+      "answer": "RADAR"
     }
   },
   "hidden": []
