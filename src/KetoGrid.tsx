@@ -12,7 +12,7 @@ const no = (emoji: string, name: string): Food => ({ emoji, name, level: 'no' })
 /** Green and orange foods are always shown. */
 const ALLOWED: Food[] = [
   yes('🥑', 'Avocado'), yes('🥩', 'Red meat'), yes('🍗', 'Chicken'), yes('🥓', 'Bacon'),
-  yes('🥚', 'Eggs'), yes('🐟', 'Fish'), yes('🧀', 'Cheese'), yes('🧈', 'Butter & cream'), yes('🥦', 'Broccoli'),
+  yes('🥚', 'Eggs'), yes('🐟', 'Fish'), yes('🧀', 'Cheese'), yes('🧈', 'Butter & cream'), yes('🥦', 'Broccoli & Cauliflower'),
   yes('🥬', 'Leafy greens'), yes('🫒', 'Olives & olive oil'), yes('🍄', 'Mushrooms'),
   yes('🥥', 'Coconut'), yes('🫑', 'Capsicum'), yes('🥗', 'Salad'), yes('🌶️', 'Chilli & spices'),
   yes('🍋', 'Lemon & lime'), yes('🍯', 'Monk fruit, stevia & sugar-free syrups'),
