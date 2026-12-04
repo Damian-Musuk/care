@@ -15212,6 +15212,18 @@
         "RADAR"
       ],
       "answer": "RADAR"
+    },
+    "B1B19903-3DEB-402D-AAF3-750F88795A7E": {
+      "date": "2026-12-04",
+      "file": "wordle/2026-12-04-b1b199033d.jpg",
+      "guesses": [
+        "RADAR",
+        "LUNGE",
+        "GHOST",
+        "MIGHT",
+        "FIGHT"
+      ],
+      "answer": "FIGHT"
     }
   },
   "hidden": []
