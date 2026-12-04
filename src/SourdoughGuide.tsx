@@ -12,13 +12,29 @@ interface Step {
   tip?: string
   /** Hands-on step (true) or waiting (false). */
   active: boolean
+  /** Photos in public/guides/sourdough/. */
+  photos?: { src: string; alt: string }[]
 }
+
+const PHOTO_DIR = '/guides/sourdough/'
 
 const H = 60
 const STEPS: Step[] = [
-  { emoji: '🫙', title: 'Feed the starter', at: 0, takes: '4–6 hrs to peak', active: true,
-    text: 'Mix 25 g starter with 50 g flour and 50 g water. Leave it somewhere warm until it has doubled and is domed and bubbly.',
-    tip: 'Ready when a spoonful floats in water.' },
+  { emoji: '🫙', title: 'Wake up Mavis', at: 0, takes: '2 min', active: true,
+    text: 'Take the jar of starter (about 300 ml) out of the fridge after its week in there and give it a good stir.' },
+  { emoji: '🥄', title: 'Split and feed', at: 5, takes: '5 min', active: true,
+    text: 'Divide it in two, about 150 ml each: one half stays in the jar and the other goes in the mixing bowl. Add ½ cup (125 ml) flour and ½ cup (125 ml) water to each and stir until smooth.',
+    tip: 'Half a cup of flour only weighs about 65 g, so cup-measured she comes out runny. With the scale out, 100 g flour and 100 g water each makes a thicker starter that rises higher.',
+    photos: [
+      { src: 'flour-and-half-cup.jpg', alt: 'Bag of Caputo 00 flour beside a half-cup measure and a measuring jug' },
+      { src: 'split-jar-and-bowl.jpg', alt: 'Starter split between the tall jar and a glass bowl on the kitchen scale' },
+    ] },
+  { emoji: '🫧', title: 'Cover both', at: 10, takes: '1 min', active: true,
+    text: 'Screw the lid on the jar, then back it off a quarter turn so the gas can escape. A stretch lid on the bowl is fine. Covering just stops them drying out.',
+    photos: [{ src: 'covered-jar-and-bowl.jpg', alt: 'Jar with its lid on and a rubber band marking the level, next to the bowl under a stretch lid' }] },
+  { emoji: '🧊', title: 'Mavis back in the fridge', at: 2 * H, takes: 'after 1–2 hrs out', active: false,
+    text: 'Leave the jar on the bench for an hour or two so the fresh feed gets going, then put her back in the fridge until next week. The bowl stays out on the bench.',
+    tip: 'Mix the dough once the bowl is bubbly and about doubled. In a warm Perth kitchen that is usually late morning or early afternoon.' },
   { emoji: '🥣', title: 'Mix flour and water', at: 5 * H, takes: 'rest 1 hr', active: true,
     text: 'Stir 500 g bread flour and 350 g warm water until there are no dry bits. Cover and rest. This is the autolyse, and it makes the dough stretchy.' },
   { emoji: '🧂', title: 'Add starter and salt', at: 6 * H, takes: '5 min', active: true,
@@ -117,6 +133,15 @@ export function SourdoughGuide({ onClose }: { onClose?: () => void }) {
                     <h3>{i + 1}. {s.title}</h3>
                     <p>{s.text}</p>
                     {s.tip && <p className="sd-tip">💡 {s.tip}</p>}
+                    {s.photos && (
+                      <div className="sd-photos">
+                        {s.photos.map((p) => (
+                          <a key={p.src} href={PHOTO_DIR + p.src} target="_blank" rel="noreferrer">
+                            <img src={PHOTO_DIR + p.src} alt={p.alt} loading="lazy" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </li>

@@ -431,6 +431,9 @@ textarea { resize: vertical; }
 .sd-when { font-size: 0.85rem; color: var(--muted); }
 .sd-when b { color: var(--text); font-size: 0.95rem; }
 .sd-tip { background: var(--green-soft); border-radius: 10px; padding: 6px 10px; font-size: 0.9rem; display: inline-block; }
+.sd-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 4px 0 6px; }
+.sd-photos a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.sd-photos img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 
 @media (prefers-color-scheme: dark) {
   .is-active .sd-pic { background: #4a3a1c; }
