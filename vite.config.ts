@@ -83,6 +83,9 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         post: resolve(import.meta.dirname, 'post/index.html'),
+        // The Sourdough and Keto guides on their own, to share (own title and link preview).
+        sourdough: resolve(import.meta.dirname, 'sourdough/index.html'),
+        keto: resolve(import.meta.dirname, 'keto/index.html'),
       },
     },
   },
