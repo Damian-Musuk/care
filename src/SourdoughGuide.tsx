@@ -62,7 +62,8 @@ function timeLabel(start: Date, minutes: number) {
   return { day, time: d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }
 }
 
-export function SourdoughGuide({ onClose }: { onClose: () => void }) {
+/** With no onClose it is a page of its own (/sourdough/, to share): no close button, Esc does nothing. */
+export function SourdoughGuide({ onClose }: { onClose?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [startTime, setStartTime] = useState('08:00')
 
@@ -79,14 +80,14 @@ export function SourdoughGuide({ onClose }: { onClose: () => void }) {
   start.setHours(hh || 0, mm || 0, 0, 0)
 
   return (
-    <dialog ref={ref} tabIndex={-1} className="fullpop sd" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="How to make sourdough">
+    <dialog ref={ref} tabIndex={-1} className="fullpop sd" onCancel={(e) => { e.preventDefault(); onClose?.() }} aria-label="How to make sourdough">
       <header className="keto-head sd-head">
         <h2><span aria-hidden>🍞</span> Sourdough</h2>
         <label className="sd-start">
           Start
           <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
         </label>
-        <CloseButton onClick={onClose} className="keto-close" />
+        {onClose && <CloseButton onClick={onClose} className="keto-close" />}
       </header>
 
       <div className="sd-body">

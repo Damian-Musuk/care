@@ -57,7 +57,8 @@ function layout(w: number, h: number) {
   return best
 }
 
-export function KetoGrid({ onClose }: { onClose: () => void }) {
+/** With no onClose it is a page of its own (/keto/, to share): no close button, Esc does nothing. */
+export function KetoGrid({ onClose }: { onClose?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const [sort, setSort] = useState<'az' | 'colour'>('colour')
@@ -90,7 +91,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
     (sort === 'colour' ? ORDER[a.level] - ORDER[b.level] : 0) || a.name.localeCompare(b.name)), [sort])
 
   return (
-    <dialog ref={ref} className="keto" onCancel={(e) => { e.preventDefault(); onClose() }} aria-label="Keto">
+    <dialog ref={ref} className="keto" onCancel={(e) => { e.preventDefault(); onClose?.() }} aria-label="Keto">
       <header className="keto-head">
         <h2><span aria-hidden>🥑</span> Keto</h2>
         <div className="keto-sort keto-tabs" role="group" aria-label="Show">
@@ -107,7 +108,7 @@ export function KetoGrid({ onClose }: { onClose: () => void }) {
             <button className={sort === 'colour' ? 'is-on' : ''} onClick={() => setSort('colour')}>Colour</button>
           </div>
         </>}
-        <CloseButton onClick={onClose} className="keto-close" />
+        {onClose && <CloseButton onClick={onClose} className="keto-close" />}
       </header>
       {tab === 'recipes' && <KetoRecipes />}
       {tab === 'drinks' && (
