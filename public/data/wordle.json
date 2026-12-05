@@ -15224,6 +15224,17 @@
         "FIGHT"
       ],
       "answer": "FIGHT"
+    },
+    "FB8AAA1C-A119-4E31-A1B7-654FF7143719": {
+      "date": "2026-12-05",
+      "file": "wordle/2026-12-05-fb8aaa1ca1.jpg",
+      "guesses": [
+        "FIGHT",
+        "PUNKS",
+        "CLASS",
+        "CRESS"
+      ],
+      "answer": "CRESS"
     }
   },
   "hidden": []
