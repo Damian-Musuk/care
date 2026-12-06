@@ -15235,6 +15235,17 @@
         "CRESS"
       ],
       "answer": "CRESS"
+    },
+    "8DC469FE-5AFD-4E71-87BB-58AE43F47D1E": {
+      "date": "2026-12-06",
+      "file": "wordle/2026-12-06-8dc469fe5a.jpg",
+      "guesses": [
+        "CRESS",
+        "ROUND",
+        "BIGHT",
+        "RALLY"
+      ],
+      "answer": "RALLY"
     }
   },
   "hidden": []
