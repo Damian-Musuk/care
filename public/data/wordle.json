@@ -15246,6 +15246,16 @@
         "RALLY"
       ],
       "answer": "RALLY"
+    },
+    "0BA8B2D2-9305-464F-9B86-CA7440C99846": {
+      "date": "2026-12-07",
+      "file": "wordle/2026-12-07-0ba8b2d293.jpg",
+      "guesses": [
+        "RALLY",
+        "FIEND",
+        "DIODE"
+      ],
+      "answer": "DIODE"
     }
   },
   "hidden": []
