@@ -15256,6 +15256,17 @@
         "DIODE"
       ],
       "answer": "DIODE"
+    },
+    "43A103E7-4908-45E1-8599-ED03785CFA70": {
+      "date": "2026-12-08",
+      "file": "wordle/2026-12-08-43a103e749.jpg",
+      "guesses": [
+        "DIODE",
+        "GRANT",
+        "LUMPY",
+        "SMOKY"
+      ],
+      "answer": "SMOKY"
     }
   },
   "hidden": []
