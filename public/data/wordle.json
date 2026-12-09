@@ -15267,6 +15267,17 @@
         "SMOKY"
       ],
       "answer": "SMOKY"
+    },
+    "B66DFA4F-C01F-45EB-BF93-A436A4C7B1BA": {
+      "date": "2026-12-09",
+      "file": "wordle/2026-12-09-b66dfa4fc0.jpg",
+      "guesses": [
+        "SMOKY",
+        "GRANT",
+        "BUILT",
+        "QUIET"
+      ],
+      "answer": "QUIET"
     }
   },
   "hidden": []
