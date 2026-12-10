@@ -15278,6 +15278,17 @@
         "QUIET"
       ],
       "answer": "QUIET"
+    },
+    "DDF94CC4-387C-42A3-B76D-0DC4F00F5A0A": {
+      "date": "2026-12-10",
+      "file": "wordle/2026-12-10-ddf94cc438.jpg",
+      "guesses": [
+        "QUIET",
+        "CRAMP",
+        "PANGS",
+        "SAPPY"
+      ],
+      "answer": "SAPPY"
     }
   },
   "hidden": []
