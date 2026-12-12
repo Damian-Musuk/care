@@ -15289,6 +15289,16 @@
         "SAPPY"
       ],
       "answer": "SAPPY"
+    },
+    "76EEF2F7-B542-4338-8335-AD85DE3C0C08": {
+      "date": "2026-12-12",
+      "file": "wordle/2026-12-12-76eef2f7b5.jpg",
+      "guesses": [
+        "SAPPY",
+        "GRANT",
+        "AGAVE"
+      ],
+      "answer": "AGAVE"
     }
   },
   "hidden": []
