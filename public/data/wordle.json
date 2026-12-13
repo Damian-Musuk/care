@@ -15299,6 +15299,17 @@
         "AGAVE"
       ],
       "answer": "AGAVE"
+    },
+    "F4E725D1-06D4-4A5A-8B4E-6A283B63CB96": {
+      "date": "2026-12-13",
+      "file": "wordle/2026-12-13-f4e725d106.jpg",
+      "guesses": [
+        "AGAVE",
+        "BLEAK",
+        "RECAP",
+        "REMAP"
+      ],
+      "answer": "REMAP"
     }
   },
   "hidden": []
