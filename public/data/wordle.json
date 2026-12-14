@@ -15310,6 +15310,17 @@
         "REMAP"
       ],
       "answer": "REMAP"
+    },
+    "D2CFEBF5-452A-4E0A-BDF7-39BB199F7E42": {
+      "date": "2026-12-14",
+      "file": "wordle/2026-12-14-d2cfebf545.jpg",
+      "guesses": [
+        "REMAP",
+        "GLAND",
+        "WATCH",
+        "VISTA"
+      ],
+      "answer": "VISTA"
     }
   },
   "hidden": []
