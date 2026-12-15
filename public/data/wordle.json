@@ -15321,6 +15321,17 @@
         "VISTA"
       ],
       "answer": "VISTA"
+    },
+    "697F75BA-A04B-4118-A63C-0812723F40B5": {
+      "date": "2026-12-15",
+      "file": "wordle/2026-12-15-697f75baa0.jpg",
+      "guesses": [
+        "VISTA",
+        "PLAIN",
+        "HAIRY",
+        "AFIRE"
+      ],
+      "answer": "AFIRE"
     }
   },
   "hidden": []
