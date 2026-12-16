@@ -15332,6 +15332,17 @@
         "AFIRE"
       ],
       "answer": "AFIRE"
+    },
+    "D776B637-4CEC-4D6C-B302-C14BFCB23015": {
+      "date": "2026-12-16",
+      "file": "wordle/2026-12-16-d776b6374c.jpg",
+      "guesses": [
+        "VISTA",
+        "GRAND",
+        "WACKY",
+        "LAYUP"
+      ],
+      "answer": "LAYUP"
     }
   },
   "hidden": []
