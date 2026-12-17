@@ -15343,6 +15343,16 @@
         "LAYUP"
       ],
       "answer": "LAYUP"
+    },
+    "BC7415B9-EC9A-4F7B-AC96-33A73B25667F": {
+      "date": "2026-12-17",
+      "file": "wordle/2026-12-17-bc7415b9ec.jpg",
+      "guesses": [
+        "LAYUP",
+        "STORM",
+        "VROOM"
+      ],
+      "answer": "VROOM"
     }
   },
   "hidden": []
