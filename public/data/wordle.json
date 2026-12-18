@@ -15353,6 +15353,16 @@
         "VROOM"
       ],
       "answer": "VROOM"
+    },
+    "D2F04823-F12F-4775-BCB8-7889E8F07A28": {
+      "date": "2026-12-18",
+      "file": "wordle/2026-12-18-d2f04823f1.jpg",
+      "guesses": [
+        "VROOM",
+        "STEAL",
+        "TREAD"
+      ],
+      "answer": "TREAD"
     }
   },
   "hidden": []
