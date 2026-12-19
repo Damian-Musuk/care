@@ -15363,6 +15363,17 @@
         "TREAD"
       ],
       "answer": "TREAD"
+    },
+    "5BA8E833-AA0C-4062-8859-D6D7D5A1C7D4": {
+      "date": "2026-12-19",
+      "file": "wordle/2026-12-19-5ba8e833aa.jpg",
+      "guesses": [
+        "TREAD",
+        "POINT",
+        "BUTCH",
+        "STUCK"
+      ],
+      "answer": "STUCK"
     }
   },
   "hidden": []
