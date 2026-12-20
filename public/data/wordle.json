@@ -15374,6 +15374,18 @@
         "STUCK"
       ],
       "answer": "STUCK"
+    },
+    "50FC66BC-3649-4709-BF70-73A7131DE277": {
+      "date": "2026-12-20",
+      "file": "wordle/2026-12-20-50fc66bc36.jpg",
+      "guesses": [
+        "STUCK",
+        "MUSHY",
+        "PORUS",
+        "VENUS",
+        "NEXUS"
+      ],
+      "answer": "NEXUS"
     }
   },
   "hidden": []
