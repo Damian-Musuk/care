@@ -15386,6 +15386,18 @@
         "NEXUS"
       ],
       "answer": "NEXUS"
+    },
+    "2A4F0DC1-19AB-4B2D-B3AD-E4AA67078A05": {
+      "date": "2026-12-21",
+      "file": "wordle/2026-12-21-2a4f0dc119.jpg",
+      "guesses": [
+        "NEXUS",
+        "STUMP",
+        "USUAL",
+        "BLUSH",
+        "FLUSH"
+      ],
+      "answer": "FLUSH"
     }
   },
   "hidden": []
