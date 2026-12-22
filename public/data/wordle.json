@@ -15398,6 +15398,19 @@
         "FLUSH"
       ],
       "answer": "FLUSH"
+    },
+    "7017E2BF-FFE7-4B60-8DA4-8ACCD8F460A4": {
+      "date": "2026-12-22",
+      "file": "wordle/2026-12-22-7017e2bfff.jpg",
+      "guesses": [
+        "FLUSH",
+        "PIVOT",
+        "CRANE",
+        "MONEY",
+        "WOKEN",
+        "DOZEN"
+      ],
+      "answer": "DOZEN"
     }
   },
   "hidden": []
