@@ -15411,6 +15411,19 @@
         "DOZEN"
       ],
       "answer": "DOZEN"
+    },
+    "12F00990-54A5-4E29-94FA-EF6E10F936D2": {
+      "date": "2026-12-23",
+      "file": "wordle/2026-12-23-12f0099054.jpg",
+      "guesses": [
+        "DOZEN",
+        "ABIDE",
+        "DRUPE",
+        "MEDLE",
+        "WEDGE",
+        "HEDGE"
+      ],
+      "answer": "HEDGE"
     }
   },
   "hidden": []
