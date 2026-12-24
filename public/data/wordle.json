@@ -15424,6 +15424,16 @@
         "HEDGE"
       ],
       "answer": "HEDGE"
+    },
+    "E99AA051-239E-42E2-AF29-45DCD93631A1": {
+      "date": "2026-12-24",
+      "file": "wordle/2026-12-24-e99aa05123.jpg",
+      "guesses": [
+        "HEDGE",
+        "DRAIN",
+        "ABODE"
+      ],
+      "answer": "ABODE"
     }
   },
   "hidden": []
