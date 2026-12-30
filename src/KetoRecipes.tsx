@@ -1,6 +1,6 @@
 import { Heart } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { MAINS, RECIPES, type Main } from './ketoRecipes'
+import { MAINS, RECIPES, type Main } from './ketoRecipeData'
 
 const FAV_KEY = 'care.recipeFavourites'
 

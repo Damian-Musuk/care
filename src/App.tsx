@@ -90,8 +90,8 @@ export default function App() {
           setWordle(latest.wordle)
         } else {
           const [j, w] = await Promise.all([
-            fetch('/data/journal.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : EMPTY_JOURNAL)),
-            fetch('/data/wordle.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : EMPTY_WORDLE)).catch(() => EMPTY_WORDLE),
+            fetch(`${import.meta.env.BASE_URL}data/journal.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : EMPTY_JOURNAL)),
+            fetch(`${import.meta.env.BASE_URL}data/wordle.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : EMPTY_WORDLE)).catch(() => EMPTY_WORDLE),
           ])
           if (cancelled) return
           setJournal(j)
@@ -113,7 +113,7 @@ export default function App() {
   useEffect(() => {
     const url = token
       ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/games-played.json`
-      : '/data/games-played.json'
+      : `${import.meta.env.BASE_URL}data/games-played.json`
     fetch(url, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : {}))
       .then(setGamesPlayed)
@@ -127,7 +127,7 @@ export default function App() {
   useEffect(() => {
     const url = token
       ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/_hfdata.json`
-      : '/data/_hfdata.json'
+      : `${import.meta.env.BASE_URL}data/_hfdata.json`
     fetch(url, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => setWeights(readWeights(d)))
@@ -136,7 +136,7 @@ export default function App() {
   const weightDays = useMemo(() => weightsByDay(weights), [weights])
 
   useEffect(() => {
-    fetch('/data/wordle-answers.json', { cache: 'no-cache' })
+    fetch(`${import.meta.env.BASE_URL}data/wordle-answers.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : {}))
       .then(setAnswers)
       .catch(() => {})
@@ -156,7 +156,7 @@ export default function App() {
         healthFiles.current.add(key)
         const url = token
           ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/${name}`
-          : `/data/${name}`
+          : `${import.meta.env.BASE_URL}data/${name}`
         fetch(url, { cache: 'no-cache' })
           .then((r) => (r.ok ? r.text() : '[]'))
           .then((text) => {
@@ -180,7 +180,7 @@ export default function App() {
       healthFiles.current.add(key)
       const url = token
         ? `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/public/data/${name}`
-        : `/data/${name}`
+        : `${import.meta.env.BASE_URL}data/${name}`
       fetch(url, { cache: 'no-cache' })
         .then((r) => (r.ok ? r.text() : ''))
         .then((text) => {
@@ -202,7 +202,7 @@ export default function App() {
     for (let y = Math.max(first, HEALTH_FROM_YEAR); y <= Math.min(last, parseKey(todayKey()).year); y++) {
       if (yearFiles.current.has(y)) continue
       yearFiles.current.add(y)
-      fetch(`/data/health-${y}.json`, { cache: 'no-cache' })
+      fetch(`${import.meta.env.BASE_URL}data/health-${y}.json`, { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: { months?: Record<string, Partial<Record<HealthActivity, unknown>>>; daily?: Record<string, string> } | null) => {
           if (!data) return
