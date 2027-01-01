@@ -15434,6 +15434,18 @@
         "ABODE"
       ],
       "answer": "ABODE"
+    },
+    "5ED21E19-946B-4427-8815-D88CAA63DD75": {
+      "date": "2027-01-01",
+      "file": "wordle/2027-01-01-5ed21e1994.jpg",
+      "guesses": [
+        "ABODE",
+        "SLINK",
+        "PILCH",
+        "FRUIT",
+        "LYRIC"
+      ],
+      "answer": "LYRIC"
     }
   },
   "hidden": []
