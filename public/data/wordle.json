@@ -15446,6 +15446,16 @@
         "LYRIC"
       ],
       "answer": "LYRIC"
+    },
+    "15FEB1E4-EC13-43D0-89F8-0D51B6E2E938": {
+      "date": "2027-01-02",
+      "file": "wordle/2027-01-02-15feb1e4ec.jpg",
+      "guesses": [
+        "LYRIC",
+        "CHEAP",
+        "CORPS"
+      ],
+      "answer": "CORPS"
     }
   },
   "hidden": []
